@@ -13,6 +13,7 @@
   --vinho: #7d1e2d;
   --vinho-escuro: #641722;
   --azul: #253343;
+  --tinta: #14181d;
   --cinza: #6c6c70;
   --linha: #e6ddcd;
   --linha-forte: #d6c9b4;
@@ -37,6 +38,7 @@
   --vinho: #b0455a;
   --vinho-escuro: #c85d70;
   --azul: #eef2f6;
+  --tinta: #ffffff;
   --cinza: #9aa4b0;
   --linha: #2a3540;
   --linha-forte: #384553;
@@ -549,7 +551,7 @@ details summary {
   font: 600 0.63rem/1.5 var(--texto);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cinza);
+  color: var(--azul);
   cursor: pointer;
   list-style: none;
   transition: color 0.2s ease;
@@ -584,14 +586,17 @@ details[open] .la-wrap { grid-template-rows: 1fr; }
   padding: 0.15rem 0 0.15rem 1rem;
   border-left: 2px solid var(--dourado-claro);
   font: 400 0.97rem/1.75 var(--display);
-  color: var(--azul);
-  opacity: 0.86;
+  color: var(--tinta);
+  opacity: 0;
+  transform: translateY(-3px);
   max-width: 38rem;
-  transition: opacity 300ms ease 80ms;
+  transition: opacity 300ms ease 80ms, transform 300ms ease 80ms;
 }
 
-details[open] .la { opacity: 0.86; }
-.la-wrap:not([open]) .la { opacity: 0; }
+/* O latim só aparece quando o acordeão abre. A regra anterior usava
+   .la-wrap:not([open]) — atributo que nunca existe no <div>, então o texto
+   ficava invisível para sempre. */
+details[open] .la { opacity: 1; transform: none; }
 
 .links {
   margin: 1rem 0 0 4.2rem;

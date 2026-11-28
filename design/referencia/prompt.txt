@@ -1,0 +1,274 @@
+# REDESIGN COMPLETO — CATECISMO DA IGREJA CATÓLICA
+
+Quero que você faça uma **reformulação completa da interface visual e da experiência do usuário (UI/UX)** do meu site de catequese, transformando-o em uma plataforma moderna, elegante, minimalista, sofisticada e com aparência profissional, inspirada em sites institucionais do Vaticano, bibliotecas religiosas e plataformas premium de conhecimento.
+
+Use como referência visual a imagem de redesign que enviei. Não quero apenas pequenas mudanças de cores ou botões: quero uma verdadeira evolução visual do projeto.
+
+## 1. IDENTIDADE VISUAL
+
+Crie uma identidade visual que transmita:
+
+- Fé, reverência e tradição católica.
+- Elegância, serenidade e autoridade.
+- Modernidade sem perder a identidade histórica da Igreja.
+- Facilidade de leitura e simplicidade.
+- Sensação de uma biblioteca digital católica de alto padrão.
+
+### Paleta de cores
+
+Utilize uma paleta sofisticada:
+
+- **Marfim:** `#F8F5EF` — fundo principal.
+- **Branco quente:** `#FFFCF8` — cards e áreas de conteúdo.
+- **Dourado envelhecido:** `#B58A50` — detalhes, ícones, linhas e destaques.
+- **Dourado claro:** `#D8BD91` — elementos decorativos.
+- **Vinho litúrgico:** `#7D1E2D` — botões principais e ações importantes.
+- **Azul profundo:** `#253343` — títulos e textos de destaque.
+- **Cinza elegante:** `#6C6C70` — textos secundários.
+
+Evite cores muito saturadas, excesso de contrastes, gradientes chamativos ou aparência de dashboard genérico.
+
+## 2. HEADER / NAVEGAÇÃO
+
+Criar um cabeçalho moderno, discreto e elegante, contendo:
+
+- Logo ou símbolo católico ao lado do nome CATECISMO.
+- Subtítulo: DA IGREJA CATÓLICA.
+- Navegação: Início, Sobre, Categorias, Favoritos e Ajuda.
+- Seletor de idioma, inicialmente Português.
+- Botão de alternância entre modo claro e escuro.
+- Ícone de pesquisa.
+- Header responsivo, adaptado para celular.
+
+O cabeçalho deve ser leve, com bastante espaço, sem parecer um menu administrativo.
+
+## 3. HERO SECTION — TELA PRINCIPAL
+
+Recrie a seção principal com uma composição editorial premium.
+
+No lado esquerdo, apresentar:
+
+- Pequenos símbolos ou brasões relacionados à identidade católica, mantendo sua utilização respeitosa.
+- Título principal grande: CATECISMO.
+- Subtítulo elegante: DA IGREJA CATÓLICA.
+- Pequeno ornamento dourado com uma cruz no centro.
+- Texto de apresentação:
+
+“Tire suas dúvidas sobre a fé católica. As respostas são fundamentadas nos parágrafos do Catecismo da Igreja Católica, na edição típica latina.”
+
+No lado direito, utilizar uma imagem arquitetônica de igreja histórica, fachada barroca, detalhes de templo ou elemento religioso clássico, com efeito de transparência, tonalidade sépia, fade suave e integração ao fundo.
+
+A imagem não deve competir com o conteúdo nem prejudicar a leitura.
+
+Criar uma composição visual com curvas orgânicas suaves, linhas douradas finas e acabamento editorial semelhante a uma página institucional premium.
+
+## 4. CAMPO DE PESQUISA — PRINCIPAL FUNCIONALIDADE
+
+O campo de pesquisa é o elemento mais importante do site.
+
+Ele precisa ser grande, centralizado, elegante e intuitivo.
+
+Características:
+
+- Campo de pesquisa com bordas arredondadas.
+- Fundo branco ou marfim translúcido.
+- Ícone de lupa à esquerda.
+- Placeholder: “Digite sua dúvida sobre a fé...”
+- Botão circular de envio com seta.
+- Efeito suave de foco.
+- Animação discreta ao interagir.
+- Suporte para pressionar Enter.
+- Responsividade completa.
+
+A pesquisa deve continuar funcionando exatamente como já funciona atualmente.
+
+**Não altere, remova ou prejudique o sistema existente de pesquisa, consulta ao Catecismo, banco de dados, API, lógica de processamento ou geração de respostas.**
+
+## 5. CATEGORIAS DE PERGUNTAS
+
+Transforme os botões de categorias em chips modernos, elegantes e clicáveis.
+
+Categorias:
+
+- Batismo
+- Eucaristia
+- Confissão
+- Matrimônio
+- Orações
+- Purgatório
+
+Cada categoria deve ter um ícone minimalista em dourado e uma aparência refinada.
+
+Utilize bordas suaves, espaçamento uniforme, efeito hover elegante e animação curta ao clicar.
+
+As categorias devem continuar executando suas funcionalidades atuais, preenchendo a pesquisa ou iniciando a consulta conforme o funcionamento existente.
+
+## 6. SEÇÃO DE DIFERENCIAIS
+
+Logo abaixo da pesquisa, criar uma seção com três cards horizontais, com aparência de biblioteca institucional:
+
+### Card 1 — Fidelidade à Tradição
+Ícone de livro.
+
+Texto:
+“Conteúdo baseado na tradição e no Catecismo da Igreja Católica, em fidelidade ao Magistério.”
+
+### Card 2 — Fonte de Referência
+Ícone de escudo ou selo.
+
+Texto:
+“Referências fundamentadas nos textos do Catecismo e na edição típica latina.”
+
+### Card 3 — Sua Jornada de Fé
+Ícone de coração ou cruz.
+
+Texto:
+“Aprofunde seu conhecimento da fé católica com clareza e responsabilidade doutrinária.”
+
+Os cards devem ser minimalistas, com ícones dentro de círculos claros, bordas delicadas e divisórias sutis.
+
+## 7. RESULTADOS DAS PESQUISAS
+
+Modernize também a apresentação das respostas.
+
+Os resultados devem ter uma aparência de livro ou documento teológico moderno.
+
+Quando o usuário realizar uma consulta:
+
+- Apresentar a pergunta pesquisada.
+- Mostrar a resposta de forma organizada e legível.
+- Destacar os números dos parágrafos do Catecismo.
+- Organizar referências em blocos ou cards.
+- Utilizar tipografia confortável para leitura.
+- Permitir copiar o texto.
+- Permitir compartilhar o resultado, se essa função já existir ou puder ser implementada sem prejudicar as funções atuais.
+- Adicionar botão para voltar à pesquisa.
+- Adicionar botão para favoritar, se o sistema de favoritos estiver disponível.
+- Permitir que referências e textos latinos sejam visualizados de maneira clara.
+- Diferenciar visualmente texto explicativo, referência e conteúdo original.
+
+Não invente respostas doutrinárias nem referências do Catecismo. Preserve o sistema de fontes e referências atualmente utilizado.
+
+## 8. AVISO DE RESPONSABILIDADE
+
+Criar um aviso elegante e discreto, com ícone informativo, contendo:
+
+“Tradução de estudo, não oficial. O texto normativo é o latino, disponível em cada resultado. Em caso de dúvida doutrinal, procure um sacerdote.”
+
+Esse aviso deve aparecer sem causar poluição visual.
+
+## 9. FOOTER
+
+Criar um rodapé institucional minimalista contendo:
+
+- Texto latino: Catechismus Catholicae Ecclesiae.
+- Referência à Libreria Editrice Vaticana.
+- Informação de que o site é uma ferramenta de estudo independente.
+- Informação de que não possui vínculo oficial com a Santa Sé.
+- Créditos da bandeira e demais imagens utilizadas.
+- Links para Sobre, Ajuda, Privacidade e contato, caso existam.
+- Ícones de redes sociais apenas se já houver links reais.
+
+## 10. TIPOGRAFIA
+
+Utilizar uma combinação de fontes modernas e clássicas.
+
+Sugestão:
+
+- Títulos: Cormorant Garamond, Playfair Display ou uma serifada clássica sofisticada.
+- Textos: Inter, Manrope ou Lato.
+- Elementos pequenos: tipografia limpa, espaçamento de letras moderado.
+
+Os títulos devem transmitir tradição e beleza. Os textos devem ser modernos, simples e muito legíveis.
+
+Evite utilizar fontes decorativas exageradas.
+
+## 11. ANIMAÇÕES E MICROINTERAÇÕES
+
+Adicionar animações sutis e profissionais:
+
+- Entrada suave dos elementos ao carregar a página.
+- Fade-in e movimentos verticais muito leves.
+- Hover nos cards.
+- Transições suaves nos botões.
+- Animação discreta nos ícones.
+- Foco acessível no campo de pesquisa.
+- Feedback visual ao clicar em categorias.
+- Loading elegante durante pesquisas.
+
+Evitar animações exageradas, efeitos de neon, movimentos excessivos e qualquer coisa que tire a atenção da leitura.
+
+Respeitar a configuração de redução de movimento do sistema operacional.
+
+## 12. RESPONSIVIDADE
+
+O site deve funcionar perfeitamente em:
+
+- Computadores.
+- Notebooks.
+- Tablets.
+- Celulares Android.
+- iPhones.
+
+No celular:
+
+- Menu adaptado.
+- Logo e identidade preservados.
+- Pesquisa ocupando toda a largura disponível.
+- Categorias com quebra de linha organizada.
+- Cards empilhados verticalmente.
+- Imagem arquitetônica reduzida ou reposicionada.
+- Textos sem cortes.
+- Botões com tamanho adequado para toque.
+- Rodapé organizado e compacto.
+
+## 13. MODO ESCURO
+
+Implementar um modo escuro elegante, se possível, com:
+
+- Fundo azul-marinho profundo ou carvão.
+- Cards escuros.
+- Dourado discreto.
+- Texto em branco suave.
+- Vinho adaptado para melhor contraste.
+
+Não utilizar preto puro em toda a interface. O modo escuro deve manter a sensação de elegância e ambiente de estudo.
+
+## 14. REGRAS IMPORTANTES DE IMPLEMENTAÇÃO
+
+- Antes de modificar, analise a estrutura atual do projeto.
+- Preserve todas as funcionalidades já existentes.
+- Não remova funcionalidades para simplificar o redesign.
+- Não altere o backend sem necessidade.
+- Não substitua a API, banco de dados ou sistema de consulta existente.
+- Não invente funcionalidades que não funcionem.
+- Utilize componentes reutilizáveis.
+- Organize o código.
+- Evite duplicações.
+- Mantenha boas práticas de acessibilidade.
+- Otimize o carregamento das imagens.
+- Não utilize imagens pesadas sem otimização.
+- Utilize ícones consistentes.
+- Não deixe botões meramente decorativos se parecerem funcionais.
+- Preserve a lógica das pesquisas e das respostas.
+- Mantenha todas as referências doutrinárias existentes.
+- Garanta que a aplicação continue funcionando após as alterações.
+
+## 15. RESULTADO ESPERADO
+
+Quero que o resultado final pareça um site católico institucional premium, moderno e cuidadosamente projetado, como uma plataforma digital de estudo da fé, inspirada na estética editorial do Vaticano, em bibliotecas históricas e em websites contemporâneos de alto padrão.
+
+O visual deve ser:
+
+- Minimalista.
+- Elegante.
+- Atemporal.
+- Moderno.
+- Católico.
+- Premium.
+- Responsivo.
+- Muito fácil de utilizar.
+
+**Use a imagem de referência enviada como direção visual principal. Reproduza a linguagem visual, a composição, a hierarquia, a paleta, o espaçamento e o refinamento da referência, adaptando tudo à estrutura e às funcionalidades reais do meu projeto.**
+
+Não quero apenas uma descrição ou uma sugestão. Quero que você execute o redesign no projeto, altere os componentes e estilos necessários e entregue a interface final implementada e funcional.
