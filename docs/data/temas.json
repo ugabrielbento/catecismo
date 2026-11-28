@@ -1,0 +1,192 @@
+[
+  {
+    "tema": "Sofrimento e valor da vida",
+    "aviso": "Se você está pensando em se machucar, procure ajuda agora: CVV 188 (ligação gratuita, 24h) ou o SAMU 192. Fale também com um sacerdote — a Igreja quer caminhar com você.",
+    "palavras": [
+      "suicídio", "me matar", "me matando", "quero morrer", "quero me matar",
+      "tirar minha vida", "tirar a minha vida", "acabar com a minha vida", "acabar com tudo",
+      "não quero mais viver", "não quero viver", "desistir de viver",
+      "me cortar", "automutilação", "autolesão", "desespero", "desesperança",
+      "depressão", "crise existencial", "sem sentido a vida", "cansado de viver"
+    ],
+    "paragrafos": [2282, 2283, 2280, 2281]
+  },
+  {
+    "tema": "Homossexualidade",
+    "palavras": [
+      "gay", "gays", "bixa", "bichas", "bicha", "viado", "viados", "viada",
+      "homossexual", "homossexuais", "homossexualismo", "homossexualidade",
+      "homoafetivo", "homoafetiva", "homoafetivos",
+      "relação entre pessoas do mesmo sexo", "relações entre pessoas do mesmo sexo",
+      "casal homoafetivo", "atração pelo mesmo sexo", "atração por pessoas do mesmo sexo",
+      "lésbica", "lésbicas", "sapatão", "sapatona", "boiola", "baitola", "bichinha"
+    ],
+    "paragrafos": [2358, 2359, 2357]
+  },
+  {
+    "tema": "Aborto",
+    "palavras": [
+      "aborto", "abortos", "abortar", "abortou", "abortivo", "abortiva",
+      "interrupção da gravidez", "interromper a gravidez", "aborto provocado",
+      "aborto induzido", "matar o bebê", "matar bebê", "tirar o bebê", "curetagem"
+    ],
+    "paragrafos": [2270, 2271, 2272, 2273]
+  },
+  {
+    "tema": "Eutanásia",
+    "palavras": [
+      "eutanásia", "eutanasiar", "morte assistida",
+      "suicídio assistido", "matar por compaixão"
+    ],
+    "paragrafos": [2276, 2277, 2278, 2279]
+  },
+  {
+    "tema": "Masturbação",
+    "palavras": [
+      "masturbação", "masturbar", "se masturbar", "autoerotismo",
+      "punheta", "bater punheta", "estimulação genital"
+    ],
+    "paragrafos": [2352]
+  },
+  {
+    "tema": "Pornografia",
+    "palavras": [
+      "pornografia", "pornô", "pornôs", "pornográfico", "pornográfica",
+      "filme pornô", "filmes pornô", "site pornô", "ver pornografia"
+    ],
+    "paragrafos": [2354]
+  },
+  {
+    "tema": "Adultério",
+    "palavras": [
+      "adultério", "adultérios", "adúltero", "adúltera", "traição", "trair",
+      "traiu", "traindo", "chifre", "corno", "amante", "galha"
+    ],
+    "paragrafos": [2380, 2381]
+  },
+  {
+    "tema": "Divórcio",
+    "palavras": [
+      "divórcio", "divórcios", "divorciar", "divorciado", "divorciada",
+      "divorciados", "divorciadas", "recasamento", "casar de novo",
+      "casamento desfeito", "separação do casal"
+    ],
+    "paragrafos": [2382, 2383, 2384, 2385, 2386]
+  },
+  {
+    "tema": "Matrimônio",
+    "palavras": [
+      "matrimônio", "matrimônios", "casamento", "casamentos", "casar",
+      "casamento na igreja", "casar na igreja", "vida conjugal", "cônjuge",
+      "cônjuges", "noivos", "noivado"
+    ],
+    "paragrafos": [1601, 1621, 1659, 1660]
+  },
+  {
+    "tema": "Confissão",
+    "palavras": [
+      "confissão", "confissões", "confessar", "confessei", "confessar os pecados",
+      "sacramento da reconciliação", "reconciliação", "penitência",
+      "confessionário", "absolvição"
+    ],
+    "paragrafos": [1422, 1440, 1449, 1450, 1461]
+  },
+  {
+    "tema": "Batismo",
+    "palavras": [
+      "batismo", "batismos", "batizar", "batizado", "batizada", "batizados",
+      "batizadas", "batizando", "batismo infantil", "batizar criança",
+      "batizar bebê", "batismo de criança"
+    ],
+    "paragrafos": [1213, 1257, 1263, 1265]
+  },
+  {
+    "tema": "Eucaristia",
+    "palavras": [
+      "eucaristia", "eucaristias", "eucarístico", "eucarística", "santa ceia",
+      "santa missa", "missa", "comunhão", "hóstia", "hóstias", "corpo de cristo",
+      "sangue de cristo", "primeira comunhão", "adoração ao santíssimo"
+    ],
+    "paragrafos": [1322, 1324, 1374, 1415]
+  },
+  {
+    "tema": "Inferno",
+    "palavras": [
+      "inferno", "infernos", "danação", "condenado", "condenados",
+      "fogo do inferno", "ir para o inferno", "diabo", "demônio", "satanás", "capeta"
+    ],
+    "paragrafos": [1033, 1034, 1035, 1036, 1037]
+  },
+  {
+    "tema": "Céu",
+    "palavras": [
+      "céu", "céus", "paraíso", "vida eterna", "reino dos céus",
+      "bem-aventurança", "vida no céu", "salvação eterna"
+    ],
+    "paragrafos": [1023, 1024, 1025, 1026, 1027]
+  },
+  {
+    "tema": "Purgatório",
+    "palavras": [
+      "purgatório", "almas do purgatório", "rezar pelos mortos",
+      "missa pelos mortos", "finados", "sufrágio"
+    ],
+    "paragrafos": [1030, 1031, 1032]
+  },
+  {
+    "tema": "Santíssima Trindade",
+    "palavras": [
+      "trindade", "santíssima trindade", "deus trino",
+      "pai filho e espírito santo", "três pessoas divinas", "espírito santo"
+    ],
+    "paragrafos": [234, 253, 254, 261, 266]
+  },
+  {
+    "tema": "Nossa Senhora",
+    "palavras": [
+      "nossa senhora", "nossa senhora aparecida", "aparecida", "virgem maria",
+      "santa maria", "maria", "mãe de deus", "mãe do salvador",
+      "imaculada conceição", "assunção de maria", "nossa senhora de fátima",
+      "fátima", "lourdes", "theotokos"
+    ],
+    "paragrafos": [484, 490, 491, 966, 969]
+  },
+  {
+    "tema": "Santos",
+    "palavras": [
+      "santos", "santo", "santa", "santas", "santidade", "comunhão dos santos",
+      "intercessão dos santos", "canonização", "canonizado", "padroeiro", "padroeira"
+    ],
+    "paragrafos": [828, 946, 956, 960, 961]
+  },
+  {
+    "tema": "Pecado",
+    "palavras": [
+      "pecado", "pecados", "pecar", "pecador", "pecadora", "pecadores",
+      "pecado mortal", "pecado venial", "pecado original", "cometer pecado",
+      "estado de pecado"
+    ],
+    "paragrafos": [1849, 1850, 1855, 1857, 1862]
+  },
+  {
+    "tema": "Mandamentos",
+    "palavras": [
+      "mandamento", "mandamentos", "dez mandamentos", "decálogo",
+      "tábuas da lei", "lei de deus"
+    ],
+    "paragrafos": [2052, 2056, 2057, 2058]
+  },
+  {
+    "tema": "Orações",
+    "palavras": [
+      "oração", "orações", "orar", "rezar", "reza", "terço", "rosário",
+      "novena", "vida de oração"
+    ],
+    "paragrafos": [2559, 2565, 2620, 2650]
+  },
+  {
+    "tema": "Sacramentos",
+    "palavras": ["sacramento", "sacramentos", "sete sacramentos"],
+    "paragrafos": [1113, 1114, 1123, 1131]
+  }
+]

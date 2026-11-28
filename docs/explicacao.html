@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que foi feito — Catecismo</title>
+<style>
+  :root {
+    --marfim: #f8f5ef;
+    --branco: #fffcf8;
+    --dourado: #b58a50;
+    --vinho: #7d1e2d;
+    --azul: #253343;
+    --cinza: #6c6c70;
+    --linha: #e6ddcd;
+    --verde: #2f6b4a;
+    --vermelho: #a8324a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--marfim);
+    color: var(--azul);
+    font: 400 17px/1.75 Inter, system-ui, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+  h1 {
+    font: 400 clamp(2rem, 6vw, 2.9rem)/1.1 "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+  }
+  .sub { color: var(--cinza); margin: 0 0 2.5rem; }
+  h2 {
+    font: 600 1.35rem/1.3 Inter, system-ui, sans-serif;
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--linha);
+  }
+  h2 .num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    margin-right: 0.6rem;
+    font-size: 0.85rem;
+    color: #fff;
+    background: var(--dourado);
+    border-radius: 50%;
+    vertical-align: 0.1rem;
+  }
+  h3 { font-size: 1rem; margin: 1.8rem 0 0.5rem; }
+  p { margin: 0.8rem 0; }
+  ul, ol { margin: 0.8rem 0; padding-left: 1.4rem; }
+  li { margin: 0.45rem 0; }
+  strong { color: var(--vinho); }
+  code {
+    font: 500 0.86em ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: #efe9dd;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+  }
+  a { color: var(--vinho); }
+  .caixa {
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-left: 3px solid var(--dourado);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin: 1.4rem 0;
+  }
+  .caixa.ok { border-left-color: var(--verde); }
+  .caixa.atencao { border-left-color: var(--vermelho); }
+  .caixa p:first-child { margin-top: 0; }
+  .caixa p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--linha);
+    vertical-align: top;
+  }
+  th { font-weight: 600; color: var(--cinza); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .frase {
+    font: 400 1.25rem/1.5 "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    color: var(--vinho);
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--dourado);
+  }
+  .sim-nao { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+  .sim-nao > div { padding: 1rem 1.2rem; border-radius: 10px; font-size: 0.94rem; }
+  .sim { background: #eef6f0; border: 1px solid #bcd9c6; }
+  .nao { background: #fbeef0; border: 1px solid #e8bfc7; }
+  .sim h4, .nao h4 { margin: 0 0 0.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sim h4 { color: var(--verde); }
+  .nao h4 { color: var(--vermelho); }
+  .sim ul, .nao ul { margin: 0; padding-left: 1.1rem; }
+  @media (max-width: 34rem) {
+    .sim-nao { grid-template-columns: 1fr; }
+    .wrap { padding: 2rem 1.2rem 4rem; }
+  }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--linha); font-size: 0.85rem; color: var(--cinza); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>O que foi feito</h1>
+<p class="sub">Explicação simples de tudo que aconteceu neste projeto — para você contar a qualquer pessoa.</p>
+
+<div class="caixa">
+  <p class="frase">"Fiz um site onde a pessoa pergunta algo sobre a fé católica e recebe os parágrafos do Catecismo que respondem."</p>
+  <p>É isso. Se te perguntarem em uma frase, é essa. O resto abaixo são os detalhes.</p>
+</div>
+
+<h2><span class="num">1</span>A ideia</h2>
+<p>Um site em português onde o visitante digita uma dúvida sobre a fé — <em>"o que é o batismo?"</em>, <em>"posso me casar de novo?"</em> — e recebe <strong>trechos reais do Catecismo da Igreja Católica</strong>, com o número do parágrafo e o texto original em latim.</p>
+<p>O objetivo é aprender catequese. Não é um chat com inteligência artificial inventando respostas: o site mostra <strong>só o texto oficial</strong>.</p>
+
+<h2><span class="num">2</span>De onde veio o texto</h2>
+<p>O Catecismo oficial está no site do Vaticano, em latim. Baixei as <strong>108 páginas</strong> de lá e montei um banco de dados com todos os parágrafos.</p>
+<table>
+  <tr><th>O que</th><th>Quantidade</th></tr>
+  <tr><td>Parágrafos do Catecismo</td><td><strong>2.865</strong></td></tr>
+  <tr><td>Páginas baixadas do Vaticano</td><td>108</td></tr>
+  <tr><td>Parágrafos com referência bíblica</td><td>1.230</td></tr>
+  <tr><td>Referências à Bíblia no total</td><td><strong>3.560</strong></td></tr>
+</table>
+<p>O texto é de 1997, mas o parágrafo <strong>§2267</strong> (sobre pena de morte) foi atualizado pelo Papa Francisco em 2018. O site usa a versão nova — a antiga aparece escondida no rodapé da página do Vaticano, e eu descartei.</p>
+
+<h2><span class="num">3</span>A tradução para português</h2>
+<p>O texto oficial é em latim. Traduzi os 2.865 parágrafos para o português usando um tradutor automático gratuito (Google Translate).</p>
+<div class="caixa atencao">
+  <p><strong>Importante:</strong> essa tradução é <strong>não oficial</strong>. Ela serve para estudo. Por isso o site sempre mostra o <strong>texto em latim junto</strong> — o latim é a versão que vale. E há um aviso no rodapé dizendo isso.</p>
+</div>
+<p>O tradutor entrega português de Portugal ("facto", "baptismo"). Corrigi automaticamente para o português do Brasil ("fato", "batismo").</p>
+
+<h2><span class="num">4</span>A busca por gírias e erros de digitação</h2>
+<p>Aqui está a parte esperta. As pessoas não digitam "homossexualidade" — digitam "viado", "bixa", "gay". Não digitam "eutanásia" — digitam "matar por compaixão".</p>
+<p>Criei um dicionário que liga <strong>palavras populares, gírias e erros de digitação</strong> ao assunto certo do Catecismo.</p>
+<table>
+  <tr><th>O que a pessoa digita</th><th>Vai para</th></tr>
+  <tr><td>viado, bixa, gay, homossexulidade</td><td>Homossexualidade (3 parágrafos)</td></tr>
+  <tr><td>punheta, masturbar</td><td>Masturbação</td></tr>
+  <tr><td>corno, chifre, traição</td><td>Adultério</td></tr>
+  <tr><td>diabo, capeta, satanás</td><td>Inferno</td></tr>
+  <tr><td>missa, hóstia, comunhão</td><td>Eucaristia</td></tr>
+</table>
+<p>São <strong>22 assuntos</strong> e <strong>239 palavras-chave</strong> cadastradas. O sistema também ignora acento, maiúscula, singular/plural e erros de 1 ou 2 letras.</p>
+
+<h2><span class="num">5</span>Uma coisa séria que corrigimos</h2>
+<div class="caixa atencao">
+  <p>Descobri que se alguém digitasse <strong>"quero me matar"</strong>, o site não reconhecia nada e devolvia parágrafos aleatórios. Num site católico, isso é grave.</p>
+  <p>Criei um tema específico para sofrimento, que mostra os parágrafos certos (§§2280–2283) e <strong>exibe em destaque o telefone do CVV 188</strong> — o centro de prevenção ao suicídio, que atende 24h de graça.</p>
+  <p>Também mudei a ordem no tema sobre homossexualidade: antes o primeiro parágrafo era o §2357 ("intrinsecamente desordenados"). Agora abre pelo §2358, que fala de <strong>respeito e compaixão</strong>.</p>
+</div>
+
+<h2><span class="num">6</span>Links para a Bíblia</h2>
+<p>Dentro dos parágrafos há citações como "Rm 1,24" ou "Mt 28,19". O site transforma cada uma em <strong>link clicável</strong> que abre a Bíblia Católica (Ave Maria) naquele capítulo.</p>
+<p>Foram extraídas <strong>3.560 referências</strong> de 1.230 parágrafos — inclusive as que estavam escondidas nas notas de rodapé em latim, que o texto português não trouxe.</p>
+
+<h2><span class="num">7</span>O visual</h2>
+<p>Refiz o design três vezes até chegar no atual. Hoje são <strong>duas versões</strong> da mesma página:</p>
+<ul>
+  <li><strong>Modo claro:</strong> fundo marfim, detalhes dourados, títulos vinho e azul.</li>
+  <li><strong>Modo escuro:</strong> fundo azul-carvão, dourado discreto. Ativado pelo botão de sol/lua no cabeçalho e fica salvo no navegador.</li>
+</ul>
+<p>O cabeçalho tem uma <strong>aquarela de uma igreja barroca brasileira</strong>, feita por geração de imagem. Ela fica no canto direito, bem clara, para não atrapalhar a leitura.</p>
+
+<h2><span class="num">8</span>Onde o site está</h2>
+<table>
+  <tr><th>O que</th><th>Onde</th></tr>
+  <tr><td>Site no ar</td><td><a href="https://ugabrielbento.github.io/catecismo/" target="_blank" rel="noopener">ugabrielbento.github.io/catecismo</a></td></tr>
+  <tr><td>Código</td><td><a href="https://github.com/ugabrielbento/catecismo" target="_blank" rel="noopener">github.com/ugabrielbento/catecismo</a></td></tr>
+  <tr><td>Gratuito?</td><td>Sim. GitHub Pages, sem custo mensal.</td></tr>
+  <tr><td>Tamanho</td><td>3,7 MB (só o site; o catálogo de ferramentas de 381 MB ficou de fora)</td></tr>
+</table>
+<p>Toda vez que o código muda, uma rotina automática (<strong>GitHub Actions</strong>) publica o site de novo em cerca de 20 segundos. Foram 3 publicações bem-sucedidas e 1 falha (porque o serviço ainda não estava ligado na primeira tentativa).</p>
+
+<h2><span class="num">9</span>O que o site faz e o que não faz</h2>
+<div class="sim-nao">
+  <div class="sim">
+    <h4>Faz</h4>
+    <ul>
+      <li>Busca em 2.865 parágrafos</li>
+      <li>Reconhece gírias e erros</li>
+      <li>Mostra o texto em latim</li>
+      <li>Linka para o Vaticano e a Bíblia</li>
+      <li>Modo claro e escuro</li>
+      <li>Aviso para quem está em crise</li>
+    </ul>
+  </div>
+  <div class="nao">
+    <h4>Não faz</h4>
+    <ul>
+      <li>Não escreve respostas com IA</li>
+      <li>Não tem login nem contas</li>
+      <li>Não salva favoritos</li>
+      <li>Não tem versão em inglês</li>
+      <li>Não cobra nada</li>
+      <li>Não é oficial do Vaticano</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="num">10</span>As ferramentas que instalei</h2>
+<p>Além do site, instalei programas que me ajudaram a trabalhar. Nenhum deles aparece para o visitante:</p>
+<ul>
+  <li><strong>Coacus</strong> — biblioteca com 474 habilidades e 100 agentes. Instalei só 16 (design e programação), porque o resto pesaria.</li>
+  <li><strong>10 agentes de design</strong> — da agênciaagencyagents, que revisaram o visual e escreveram os pedidos de imagem.</li>
+  <li><strong>Git, GitHub CLI</strong> — para publicar o site.</li>
+  <li><strong>Python</strong> — para baixar, traduzir e processar os textos.</li>
+</ul>
+
+<h2><span class="num">11</span>Os erros que aconteceram</h2>
+<p>Para você não ser pego de surpresa se alguém perguntar:</p>
+<ul>
+  <li><strong>Os parágrafos ficaram invisíveis</strong> depois do redesign. Uma regra de CSS estava errada e o texto latim nunca aparecia. Corrigido.</li>
+  <li><strong>O primeiro envio ao GitHub falhou</strong> porque o serviço de publicação ainda não estava ligado. Bastou ligar e enviar de novo.</li>
+  <li><strong>Um arquivo de 381 MB</strong> (a pasta de ferramentas) quase foi para o GitHub. Ficou de fora por uma lista de exclusão.</li>
+  <li><strong>O tradutor automático erra termos teológicos</strong> de vez em quando. Por isso o latim aparece sempre ao lado.</li>
+  <li><strong>O texto do Catecismo é protegido por direitos autorais</strong> (© Libreria Editrice Vaticana). O site cita a fonte e linka para o Vaticano, sem cobrar nada. Uso de estudo.</li>
+</ul>
+
+<h2><span class="num">12</span>Como atualizar o site</h2>
+<p>Se um dia quiser mudar algo, os três comandos são estes:</p>
+<div class="caixa">
+  <p><code>git add -A</code><br>
+  <code>git commit -m "o que mudei"</code><br>
+  <code>git push</code></p>
+  <p>O site se atualiza sozinho em 20 segundos.</p>
+</div>
+
+<h2><span class="num">13</span>Resumo para contar em 30 segundos</h2>
+<div class="caixa ok">
+  <p>"Peguei os 2.865 parágrafos do Catecismo do site do Vaticano, traduzi para português e fiz um site de busca. A pessoa digita a dúvida — até com gíria ou erro de digitação — e o site mostra os parágrafos certos, com o texto em latim e links para a Bíblia. Tem modo escuro e um aviso para quem está pensando em se machucar. Está no ar de graça pelo GitHub Pages."</p>
+</div>
+
+<footer>
+  <p>Documento escrito em 28 de novembro de 2026. Números conferidos direto nos arquivos do projeto.</p>
+  <p>Site: <a href="https://ugabrielbento.github.io/catecismo/" target="_blank" rel="noopener">ugabrielbento.github.io/catecismo</a></p>
+</footer>
+
+</div>
+</body>
+</html>
