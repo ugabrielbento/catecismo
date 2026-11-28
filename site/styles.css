@@ -670,14 +670,42 @@ details[open] .la { opacity: 1; transform: none; }
   align-items: flex-start;
   justify-content: space-between;
   gap: 2rem;
-}
-
-.rodape__texto { font-size: 0.76rem; line-height: 1.85; color: var(--cinza); }
+}.rodape__texto { font-size: 0.76rem; line-height: 1.85; color: var(--cinza); }
 .rodape__texto p { margin: 0; }
 .rodape__texto a { color: var(--vinho); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--vinho) 30%, transparent); }
 .rodape__texto a:hover { color: var(--dourado); border-bottom-color: var(--dourado); }
 
-.rodape__links { display: flex; gap: 0.55rem; }
+.rodape__links { display: flex; align-items: center; gap: 0.55rem; }
+
+/* Botão que leva à explicação do projeto. */
+.rodape__explicacao {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.55rem 1rem;
+  font: 500 0.7rem/1 var(--texto) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--vinho) !important;
+  background: color-mix(in srgb, var(--dourado-claro) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dourado) 45%, transparent) !important;
+  border-radius: var(--raio-pill) !important;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.rodape__explicacao:hover {
+  color: var(--branco) !important;
+  background: var(--vinho);
+  border-color: var(--vinho) !important;
+}
+
+.rodape__explicacao:focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; }
+
+.rodape__explicacao span { display: inline; }
 
 .rodape__links a {
   display: grid;
