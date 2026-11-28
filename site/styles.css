@@ -169,16 +169,6 @@ body {
   margin-left: 0.5rem;
 }
 
-.idioma {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.45rem;
-  font: 500 0.78rem/1 var(--texto);
-  letter-spacing: 0.06em;
-  color: var(--cinza);
-}
-
 .acao {
   display: grid;
   place-items: center;
