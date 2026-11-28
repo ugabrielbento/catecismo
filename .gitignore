@@ -19,3 +19,7 @@ screenshot-*.jpeg
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Imagens de origem (não são servidas pelo site)
+Bandeira Dourada*.png
+exemplo-site-cristao.png

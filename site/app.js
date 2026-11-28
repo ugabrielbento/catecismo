@@ -13,10 +13,30 @@ let temas = [];
 const byN = new Map();
 const refsByN = new Map();
 const statusEl = document.getElementById("status");
-const resultsEl = document.getElementById("results");
+const resultsEl = document.getElementById("resultados");
 const form = document.getElementById("ask");
 const input = document.getElementById("q");
 const button = form.querySelector("button");
+
+/* ===== Tema claro / escuro ===== */
+const botaoTema = document.getElementById("tema");
+const raiz = document.documentElement;
+
+function aplicarTema(escuro) {
+  raiz.dataset.tema = escuro ? "escuro" : "claro";
+  botaoTema.setAttribute("aria-pressed", String(escuro));
+  botaoTema.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
+}
+
+const prefereEscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+const guardado = localStorage.getItem("catecismo-tema");
+aplicarTema(guardado ? guardado === "escuro" : prefereEscuro);
+
+botaoTema.addEventListener("click", () => {
+  const escuro = raiz.dataset.tema !== "escuro";
+  aplicarTema(escuro);
+  localStorage.setItem("catecismo-tema", escuro ? "escuro" : "claro");
+});
 
 function lev(a, b) {
   const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -87,11 +107,22 @@ const io = motionOK && "IntersectionObserver" in window
   : null;
 
 function observe(el) {
-  if (io) {
-    el.classList.add("reveal");
-    io.observe(el);
-  } else {
+  if (!io) {
     el.classList.add("in");
+    return;
+  }
+  el.classList.add("reveal");
+  io.observe(el);
+}
+
+/* Um card que já nasce dentro do viewport nunca recebe a interseção
+   inicial, porque o observer só reporta mudanças. Depois do layout,
+   revelamos tudo que está dentro de uma tela e meia — o resto aparece
+   ao rolar. */
+function revelarVisiveis() {
+  const limite = window.innerHeight * 1.5;
+  for (const el of resultsEl.querySelectorAll(".reveal:not(.in)")) {
+    if (el.getBoundingClientRect().top < limite) el.classList.add("in");
   }
 }
 
@@ -133,7 +164,7 @@ function article(d) {
     a.href = vatican;
     a.target = "_blank";
     a.rel = "noopener";
-    a.textContent = "Ver no site do Vaticano";
+    a.textContent = "Ver no Vaticano";
     links.append(a);
   }
 
@@ -141,7 +172,7 @@ function article(d) {
   if (refs.length) {
     const wrap = document.createElement("span");
     wrap.className = "refs";
-    wrap.append(document.createTextNode(links.firstChild ? " · Ler na Bíblia: " : "Ler na Bíblia: "));
+    wrap.append(document.createTextNode(links.firstChild ? "Ler na Bíblia: " : "Ler na Bíblia: "));
     refs.forEach((r, i) => {
       const b = document.createElement("a");
       b.href = r.url;
@@ -256,6 +287,8 @@ function render(question) {
     el.style.setProperty("--i", String(Math.min(i, 5)));
     observe(el);
   });
+  // Depois do layout, revela o que já está na tela.
+  requestAnimationFrame(() => requestAnimationFrame(revelarVisiveis));
 
   const first = resultsEl.querySelector("article .ref__num");
   const quantos = resultsEl.querySelectorAll("article").length;
@@ -272,9 +305,12 @@ function render(question) {
       "Não encontrei parágrafos para essa pergunta. Tente outras palavras (ex.: batismo, eucaristia, perdão).";
   }
 
-  // Keep the answer in view on a phone, where it starts below the fold.
-  if (statusEl.getBoundingClientRect().top < 0) {
-    statusEl.scrollIntoView({ block: "start" });
+  // Leva o resultado à vista: a busca foi acionada, o usuário quer a resposta.
+  if (quantos) {
+    const topo = statusEl.getBoundingClientRect().top;
+    if (topo < 0 || topo > window.innerHeight * 0.6) {
+      statusEl.scrollIntoView({ block: "start", behavior: motionOK ? "smooth" : "auto" });
+    }
   }
 }
 
@@ -284,12 +320,18 @@ form.addEventListener("submit", (e) => {
   if (q) render(q);
 });
 
-// Chips de tema: mesma busca, sem digitar.
-document.querySelectorAll(".sugestoes button").forEach((b) => {
+// Chips de categoria: mesma busca, sem digitar.
+document.querySelectorAll(".chips button").forEach((b) => {
   b.addEventListener("click", () => {
     input.value = b.dataset.tema;
     render(b.dataset.tema);
   });
+});
+
+// Botão de lupa do cabeçalho: leva o foco ao campo.
+document.getElementById("abrir-busca")?.addEventListener("click", () => {
+  input.focus();
+  input.scrollIntoView({ block: "center", behavior: motionOK ? "smooth" : "auto" });
 });
 
 // Barra de progresso de leitura (leve, em transform).
