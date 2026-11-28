@@ -18,6 +18,23 @@ const form = document.getElementById("ask");
 const input = document.getElementById("q");
 const button = form.querySelector("button");
 
+/* O latim vive em latim.json e só é baixado quando alguém abre o primeiro
+   bloco "Texto original em latim". Economiza ~1,2 MB no carregamento. */
+let latimPromise = null;
+let latimCache = {};
+function carregarLatim() {
+  if (!latimPromise) {
+    latimPromise = fetch("data/latim.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(`latim.json: HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((m) => (latimCache = m || {}))
+      .catch(() => ({}));
+  }
+  return latimPromise;
+}
+
 /* ===== Tema claro / escuro ===== */
 const botaoTema = document.getElementById("tema");
 const raiz = document.documentElement;
@@ -150,10 +167,18 @@ function article(d) {
   const la = document.createElement("p");
   la.className = "la";
   la.lang = "la";
-  la.textContent = d.la;
+  la.dataset.n = String(d.n);
+  la.textContent = latimCache[String(d.n)] || "";
   inner.append(la);
   wrap.append(inner);
   det.append(sum, wrap);
+
+  // O texto latino chega sob demanda, na primeira abertura.
+  det.addEventListener("toggle", async () => {
+    if (!det.open || la.textContent) return;
+    const mapa = await carregarLatim();
+    la.textContent = mapa[String(d.n)] || "—";
+  });
 
   const links = document.createElement("p");
   links.className = "links";
@@ -168,17 +193,17 @@ function article(d) {
     links.append(a);
   }
 
-  const refs = (refsByN.get(d.n) || []).filter((r) => safeHref(r.url));
+  const refs = (refsByN.get(d.n) || []).filter((r) => safeHref(r[1]));
   if (refs.length) {
     const wrap = document.createElement("span");
     wrap.className = "refs";
-    wrap.append(document.createTextNode(links.firstChild ? "Ler na Bíblia: " : "Ler na Bíblia: "));
+    wrap.append(document.createTextNode("Ler na Bíblia: "));
     refs.forEach((r, i) => {
       const b = document.createElement("a");
-      b.href = r.url;
+      b.href = r[1];
       b.target = "_blank";
       b.rel = "noopener";
-      b.textContent = r.texto;
+      b.textContent = r[0];
       wrap.append(b);
       if (i < refs.length - 1) wrap.append(document.createTextNode(" · "));
     });
