@@ -1,0 +1,21 @@
+# Ferramentas locais (não fazem parte do site)
+.coacus/
+.opencode/
+.venv/
+__pycache__/
+*.pyc
+
+# Cache do pipeline (o fetch.py baixa de novo)
+pipeline/cache/
+pipeline/ccc_latin.json
+pipeline/translations.json
+
+# Rascunhos de imagem e screenshots
+*.raw.png
+*-raw.png
+screenshot-*.jpeg
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

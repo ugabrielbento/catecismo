@@ -1,0 +1,500 @@
+:root {
+  /* Paleta amostrada pixel a pixel do exemplo editorial */
+  --paper: #faf0df;
+  --gold: #8a7040;
+  --gold-rule: #bda885;
+  --gold-rule-soft: #caa869;
+  --gold-rule-block: #d5c097;
+  --gold-bar: #a88d4b;
+  --gold-bar-dark: #877139;
+  --brown: #7f6649;
+  --wine: #7b1f2b;
+  --ink: #1c1a17;
+  --muted: #575046;
+  --edge: #6a655b;
+
+  --label: 0.6875rem;
+  --sm: 0.8125rem;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --text: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Grade do exemplo (proporções sobre 650px úteis) */
+  --largura: 44.5rem;
+  --col-rotulo: 5.625rem; /* 90/650 */
+  --col-num: 4.94rem;     /* 79/650 */
+  --medida: 25.1rem;      /* 402/650 */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.72 var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/papel.webp") repeat;
+  background-size: 1200px 800px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+header, main, footer {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 1.9rem;
+}
+
+/* ===== Masthead com hero de aquarela ===== */
+.masthead {
+  position: relative;
+  padding-top: 0.85rem;
+  text-align: center;
+  isolation: isolate;
+}
+
+/* Aquarela multiplicada sobre o creme: o branco do papel desaparece e a
+   aguada assume a cor da página. Escurece só o suficiente para não sumir. */
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1.9rem;
+  z-index: -2;
+  background: url("assets/hero.webp") right center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+/* Scrim: garante o contraste do título sobre a parte lavada da aquarela. */
+.masthead::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1.9rem;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    rgba(250, 240, 223, 0.86) 34%,
+    rgba(250, 240, 223, 0.42) 62%,
+    transparent 84%
+  );
+  pointer-events: none;
+}
+
+/* Sob o título, a aquarela some suavemente para o papel. */
+.masthead__fade {
+  position: absolute;
+  left: -1.9rem;
+  right: -1.9rem;
+  bottom: 0;
+  height: 5rem;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent, var(--paper) 88%);
+  pointer-events: none;
+}
+
+.masthead__rule {
+  height: 1px;
+  background: var(--gold-rule);
+}
+
+.masthead__rule--thin { opacity: 0.55; }
+
+.masthead__rule--double {
+  height: 3px;
+  border-top: 1px solid var(--gold-rule);
+  border-bottom: 1px solid var(--gold-rule);
+  background: none;
+  opacity: 0.85;
+}
+
+/* Bandeira | filete dourado | emblema, em par centralizado. */
+.masthead__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.35rem 0 1.15rem;
+}
+
+.masthead__marks {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.pavilhao { margin: 0; }
+
+.pano {
+  display: block;
+  transform-origin: center;
+  will-change: transform;
+  box-shadow: 0 1px 3px -1px rgba(28, 26, 23, 0.22);
+}
+
+.pano img { display: block; width: 38px; height: 37px; }
+
+/* Medalhão com o brasão: mesma caixa do estandarte papal (37×37). */
+.pano--brasao img {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+}
+
+.masthead__divider {
+  width: 2px;
+  height: 52px;
+  background: linear-gradient(180deg, var(--gold-bar), var(--gold-bar-dark));
+  opacity: 0.85;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .pano { animation: wave 6.4s ease-in-out infinite; }
+  .pano--brasao { animation: logoIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+}
+
+@keyframes wave {
+  0%   { transform: rotate(-1.4deg) skewY(0.6deg); }
+  25%  { transform: rotate(1deg)    skewY(-0.5deg); }
+  50%  { transform: rotate(-0.6deg) skewY(0.35deg); }
+  75%  { transform: rotate(1.2deg)  skewY(-0.7deg); }
+  100% { transform: rotate(-1.4deg) skewY(0.6deg); }
+}
+
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+.masthead__title { text-align: center; }
+
+h1 {
+  margin: 0;
+  font: 400 3.25rem/1 var(--display);
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.masthead__latin {
+  margin: 0.55rem 0 0;
+  font: italic 400 1.25rem/1.2 var(--display);
+  letter-spacing: 0.05em;
+  color: var(--brown);
+}
+
+.sub {
+  max-width: 24rem;
+  margin: 1.1rem auto 1.35rem;
+  font-size: 0.875rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+/* ===== Busca: linha sublinhada, mais estreita que o conteúdo ===== */
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 27.5rem;
+  max-width: 100%;
+  margin: 2rem auto 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--gold-rule);
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0;
+  font: 400 1.05rem/1.4 var(--display);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.busca input::placeholder { color: var(--muted); opacity: 0.75; font-style: italic; }
+.busca input:focus { outline: none; }
+.busca:focus-within { border-bottom-color: var(--gold); box-shadow: 0 1px 0 0 var(--gold); }
+
+.busca button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.95rem;
+  height: 1.95rem;
+  color: #fff;
+  background: var(--wine);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.busca button:hover { background: #641820; transform: translateX(2px); }
+.busca button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.busca button:disabled { opacity: 0.5; cursor: progress; }
+
+/* ===== Chips de tema ===== */
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 27.5rem;
+  max-width: 100%;
+  margin: 1.25rem auto 0;
+}
+
+.sugestoes button {
+  padding: 0.32rem 0.85rem;
+  font: 500 0.625rem/1 var(--text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brown);
+  background: none;
+  border: 1px solid var(--gold-rule);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.sugestoes button:hover {
+  color: var(--wine);
+  border-color: var(--gold);
+  background: rgba(138, 112, 64, 0.06);
+}
+
+.sugestoes button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+#status {
+  min-height: 1.35rem;
+  margin: 1.35rem 0 0;
+  font-size: var(--sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+.nota {
+  margin: 0.45rem 0 1.85rem;
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ===== Blocos: coluna de rótulo + filete + conteúdo ===== */
+#results { margin-top: 0.35rem; }
+
+.bloco {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--col-rotulo) 1fr;
+  border-top: 1px solid var(--gold-rule-block);
+}
+
+/* Filete vertical que corre a extensão do bloco. */
+.bloco::before {
+  content: "";
+  position: absolute;
+  left: var(--col-rotulo);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--gold-rule);
+}
+
+.rotulo {
+  margin: 0;
+  padding: 1.6rem 1.15rem 0 0;
+  font: 600 var(--label)/1.45 var(--text);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.conteudo { padding: 0 0 0.35rem 1.125rem; }
+
+article {
+  margin-left: calc(-1 * 1.125rem);
+  padding: 1.35rem 0 1.45rem 1.125rem;
+  border-bottom: 1px solid var(--gold-rule-soft);
+}
+
+article:last-child { border-bottom: 0; }
+
+/* Número na coluna estreita, texto no corpo com medida confortável. */
+article .ref {
+  display: grid;
+  grid-template-columns: var(--col-num) 1fr;
+  align-items: baseline;
+}
+
+.ref__num {
+  font: 500 0.82rem/1.6 var(--text);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--wine);
+}
+
+.ref__text {
+  margin: 0;
+  max-width: var(--medida);
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+/* Rótulo em versalete acima do latim — alinha com o texto, não com o §. */
+details {
+  margin: 1.35rem 0 0 var(--col-num);
+  padding-top: 1.15rem;
+}
+
+details summary {
+  padding-block: 0.15rem;
+  font: 600 var(--label)/1.5 var(--text);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brown);
+  cursor: pointer;
+  list-style: none;
+}
+
+details summary::-webkit-details-marker { display: none; }
+details summary:hover { color: var(--wine); }
+
+.la-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.la-wrap > .la-inner { overflow: hidden; min-height: 0; }
+details[open] .la-wrap { grid-template-rows: 1fr; }
+
+/* O latim é citação: barra dourada e texto recuado. */
+.la {
+  margin: 0.85rem 0 0;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--gold-bar);
+  font: 400 1rem/1.72 var(--display);
+  color: var(--ink);
+  max-width: var(--medida);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 300ms ease 90ms, transform 300ms ease 90ms;
+}
+
+details[open] .la { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .la-wrap { grid-template-rows: 1fr; }
+  .la { opacity: 1; transform: none; }
+}
+
+.links {
+  margin: 1.15rem 0 0 var(--col-num);
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brown);
+  line-height: 2.2;
+}
+
+article a { color: var(--wine); text-decoration: none; border-bottom: 1px solid rgba(123, 31, 43, 0.3); }
+article a:hover { border-bottom-color: var(--wine); }
+
+.aviso {
+  margin: 0 0 0.5rem;
+  padding: 0.95rem 1.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #fbead9;
+  border: 1px solid #c68a4a;
+  border-left: 3px solid #96460f;
+  border-radius: 2px;
+}
+
+/* ===== Rodapé ===== */
+footer {
+  margin-top: 2.25rem;
+  padding-bottom: 3.25rem;
+  font-size: 0.72rem;
+  line-height: 1.75;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer a { color: var(--wine); }
+.marca { margin-top: 1rem; font-size: 0.66rem; opacity: 0.85; }
+
+/* ===== Revelação por scroll ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 50ms);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+}
+
+/* ===== Progresso ===== */
+.progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#progresso-barra {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-rule), var(--gold), var(--wine));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ===== Estreito ===== */
+@media (max-width: 34rem) {
+  header, main, footer { padding: 0 1.25rem; }
+  :root { --col-rotulo: 3.4rem; --col-num: 3.1rem; --medida: none; }
+  h1 { font-size: 2.35rem; letter-spacing: 0.16em; text-indent: 0.16em; }
+  .pano--brasao img { width: 32px; height: 32px; }
+  .masthead__divider { height: 42px; }
+  .pano img { width: 32px; height: 31px; }
+  .ref__text { font-size: 0.9375rem; }
+  .busca, .sugestoes { width: 100%; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
