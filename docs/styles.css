@@ -201,6 +201,17 @@ body {
 
 .acao--dourada:hover { background: color-mix(in srgb, var(--dourado) 88%, #000); }
 
+/* Botão do menu: só aparece no mobile, onde o menu inline vira painel. */
+.menu-botao { display: none; }
+.menu-botao__fechar { display: none; }
+.topo.is-aberto .menu-botao {
+  color: var(--vinho);
+  background: color-mix(in srgb, var(--dourado-suave) 70%, transparent);
+  border-color: var(--dourado-claro);
+}
+.topo.is-aberto .menu-botao__abrir { display: none; }
+.topo.is-aberto .menu-botao__fechar { display: block; }
+
 /* ícone do tema: sol no claro, lua no escuro */
 .acao__lua { display: none; }
 :root[data-tema="escuro"] .acao__sol { display: none; }
@@ -760,7 +771,38 @@ details[open] .la { opacity: 1; transform: none; }
 
 @media (max-width: 56rem) {
   .topo__inner { padding: 0.8rem 1.25rem; gap: 1rem; }
-  .menu { display: none; }
+  .menu-botao { display: grid; }
+  /* O menu não some: vira um painel suspenso preso ao header. */
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 49;
+    display: none;
+    margin: 0;
+    padding: 0.35rem 1.25rem 0.9rem;
+    gap: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--marfim);
+    border-bottom: 1px solid var(--linha);
+    box-shadow: var(--sombra-alta);
+  }
+
+  .topo.is-aberto .menu { display: flex; }
+
+  .menu__link {
+    padding: 0.85rem 0.25rem;
+    font-size: 0.95rem;
+    color: var(--azul);
+    border-bottom: 1px solid color-mix(in srgb, var(--linha) 65%, transparent);
+  }
+
+  .menu__link:last-child { border-bottom: 0; }
+  .menu__link::after { display: none; }
+  .menu__link.is-active { color: var(--vinho); font-weight: 600; }
+
   main { padding: 0 1.25rem; }
   .hero {
     grid-template-columns: 1fr;
