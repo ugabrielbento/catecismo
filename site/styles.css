@@ -682,18 +682,24 @@ details[open] .la { opacity: 1; transform: none; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--vinho) !important;
-  background: color-mix(in srgb, var(--dourado-claro) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--dourado) 45%, transparent) !important;
+  color: #fff !important;
+  background: var(--dourado);
+  border: 1px solid var(--dourado) !important;
   border-radius: var(--raio-pill) !important;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
+/* Mesmo efeito do botão da busca: dourado sai, vinho entra, desliza 2px. */
 .rodape__explicacao:hover {
   color: var(--branco) !important;
   background: var(--vinho);
   border-color: var(--vinho) !important;
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rodape__explicacao:hover { transform: none; }
 }
 
 .rodape__explicacao:focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; }
@@ -818,10 +824,8 @@ details[open] .la { opacity: 1; transform: none; }
 
 /* ===== Timeline dos Papas =====
    Faixa horizontal de retratos ligados por uma linha; um bloco por século.
-   Sangra a largura toda porque `main` está preso a --largura. */
+   Fica presa à largura do conteúdo de `main`, sem sangrar. */
 .timeline-secao {
-  margin-inline: calc(50% - 50vw);
-  padding-inline: 2rem;
   margin-block: 1.6rem 0;
 }
 
@@ -1113,7 +1117,6 @@ details[open] .la { opacity: 1; transform: none; }
 }
 
 @media (max-width: 56rem) {
-  .timeline-secao { padding-inline: 1.25rem; }
   .timeline__trilha { gap: 1.4rem; }
   .timeline__grupo { gap: 0.6rem; }
   .timeline__papa { width: 5.2rem; }
