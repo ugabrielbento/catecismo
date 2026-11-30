@@ -670,7 +670,7 @@ details[open] .la { opacity: 1; transform: none; }
 
 .rodape__links { display: flex; align-items: center; gap: 0.55rem; }
 
-/* Botão que leva à explicação do projeto. */
+/* Botão que leva à explicação do projeto. Estático: sempre dourado, sem hover. */
 .rodape__explicacao {
   display: inline-flex !important;
   align-items: center;
@@ -687,19 +687,12 @@ details[open] .la { opacity: 1; transform: none; }
   border: 1px solid var(--dourado) !important;
   border-radius: var(--raio-pill) !important;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-/* Mesmo efeito do botão da busca: dourado sai, vinho entra, desliza 2px. */
 .rodape__explicacao:hover {
-  color: var(--branco) !important;
-  background: var(--vinho);
-  border-color: var(--vinho) !important;
-  transform: translateX(2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rodape__explicacao:hover { transform: none; }
+  color: #fff !important;
+  background: var(--dourado);
+  border-color: var(--dourado) !important;
 }
 
 .rodape__explicacao:focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; }
