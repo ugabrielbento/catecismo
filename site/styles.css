@@ -1116,6 +1116,42 @@ details[open] .la { opacity: 1; transform: none; }
   color: var(--cinza);
 }
 
+/* Paginação da lista: barra discreta embaixo da tabela. */
+.papas-paginas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border-top: 1px solid color-mix(in srgb, var(--linha) 70%, transparent);
+}
+
+.papas-paginas[hidden] { display: none; }
+
+.papas-paginas__botao {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--azul);
+  background: none;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pill);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.papas-paginas__botao:hover { border-color: var(--dourado-claro); color: var(--dourado); }
+.papas-paginas__botao:focus-visible { outline: 2px solid var(--dourado); outline-offset: 2px; }
+.papas-paginas__botao:disabled { opacity: 0.35; cursor: default; border-color: var(--linha); color: var(--azul); }
+
+.papas-paginas__contagem {
+  margin: 0;
+  font: 400 0.72rem/1.4 var(--texto);
+  font-variant-numeric: tabular-nums;
+  color: var(--cinza);
+}
+
 @media (max-width: 56rem) {
   .timeline__trilha { gap: 1.4rem; }
   .timeline__grupo { gap: 0.6rem; }

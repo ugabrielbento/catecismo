@@ -88,13 +88,43 @@ fetch("data/papas.json")
   .then((dados) => {
     // Mais recente primeiro, igual à timeline.
     const papas = dados.slice().reverse();
-    const pedaco = document.createDocumentFragment();
-    for (const p of papas) pedaco.append(linha(p));
-    corpo.append(pedaco);
-    statusEl.textContent =
-      papas.length + " papas, de " + papas[0].nome + " a " + papas[papas.length - 1].nome + ".";
+    const paginacao = document.getElementById("papas-paginas");
+    const contagem = document.getElementById("papas-contagem");
     const total = document.getElementById("timeline-total");
     if (total) total.textContent = String(papas.length);
+
+    // Paginação: só a página visível entra no DOM, o resto nunca é criado.
+    // 25 linhas = 25 <tr> e 25 retratos em vez de 267 de cada.
+    const POR_PAGINA = 25;
+    const paginas = Math.ceil(papas.length / POR_PAGINA);
+    let atual = 1;
+
+    function desenhar() {
+      const inicio = (atual - 1) * POR_PAGINA;
+      corpo.replaceChildren(...papas.slice(inicio, inicio + POR_PAGINA).map(linha));
+      if (contagem) {
+        contagem.textContent =
+          "Página " + atual + " de " + paginas +
+          " · papas " + (inicio + 1) + "–" + Math.min(inicio + POR_PAGINA, papas.length);
+      }
+      for (const b of paginacao.querySelectorAll("[data-pagina]")) {
+        b.disabled = b.dataset.pagina === "anterior" ? atual === 1 : atual === paginas;
+      }
+    }
+
+    paginacao.hidden = false;
+    paginacao.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pagina]");
+      if (!b || b.disabled) return;
+      atual += b.dataset.pagina === "proximo" ? 1 : -1;
+      desenhar();
+      // Mantém a lista à vista ao trocar de página.
+      document.querySelector(".papas-lista-titulo")?.scrollIntoView({ block: "start" });
+    });
+    desenhar();
+
+    statusEl.textContent =
+      papas.length + " papas, de " + papas[0].nome + " a " + papas[papas.length - 1].nome + ".";
   })
   .catch((erro) => {
     statusEl.textContent = "Não foi possível carregar a lista de papas.";

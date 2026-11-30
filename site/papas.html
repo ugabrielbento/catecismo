@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
 <header class="topo">
@@ -141,6 +141,18 @@
         <tbody id="papas-corpo"></tbody>
       </table>
     </div>
+
+    <nav class="papas-paginas" id="papas-paginas" aria-label="Páginas da lista" hidden>
+      <button type="button" class="papas-paginas__botao" data-pagina="anterior" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+      </button>
+
+      <p class="papas-paginas__contagem" id="papas-contagem" aria-live="polite"></p>
+
+      <button type="button" class="papas-paginas__botao" data-pagina="proximo" aria-label="Próxima página">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+      </button>
+    </nav>
   </section>
 
   <noscript>
@@ -164,7 +176,7 @@
   </div>
 </footer>
 
-<script src="papas.js?v=4"></script>
+<script src="papas.js?v=5"></script>
 <script src="timeline.js?v=3"></script>
 </body>
 </html>
