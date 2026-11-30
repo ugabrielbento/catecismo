@@ -1210,15 +1210,21 @@ details[open] .la { opacity: 1; transform: none; }
 .papas tbody tr:hover { background: color-mix(in srgb, var(--dourado-claro) 16%, transparent); }
 .papas tbody tr:last-child td { border-bottom: 0; }
 
+/* Colunas de conteúdo quebram linha; a tabela cresce só o necessário e a
+   rolagem horizontal fica para telas estreitas. */
+.papas__n { width: 3.2rem; }
+.papas__retrato { width: 4.6rem; }
+.papas__nome { min-width: 9rem; }
+.papas__data { min-width: 8.5rem; }
+.papas__local { min-width: 8rem; }
+.papas__sec { width: 3.4rem; white-space: nowrap; }
+
 .papas__n {
-  width: 1%;
   text-align: right;
   font-size: 0.76rem;
   font-variant-numeric: tabular-nums;
   color: var(--cinza);
 }
-
-.papas__retrato { width: 1%; }
 .papas__retrato img {
   display: block;
   width: 44px;
@@ -1231,7 +1237,6 @@ details[open] .la { opacity: 1; transform: none; }
 }
 
 .papas__nome { min-width: 9rem; }
-
 .papas__nome a {
   font: 500 1.02rem/1.3 var(--display);
   color: var(--azul);
@@ -1250,7 +1255,15 @@ details[open] .la { opacity: 1; transform: none; }
   vertical-align: 0.05em;
 }
 
-.papas__data,
+.papas__data {
+  /* Datas por extenso ("setembro–outubro de 1503") precisam quebrar linha. */
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--cinza);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
 .papas__sec {
   white-space: nowrap;
   font-size: 0.82rem;
@@ -1262,14 +1275,22 @@ details[open] .la { opacity: 1; transform: none; }
 .papas__nasc { font-size: 0.84rem; }
 .papas__local { font-size: 0.84rem; color: var(--cinza); }
 
+/* Abaixo de 82rem (1312px) as 8 colunas não cabem com a data por extenso: o
+   nome de nascimento sai antes de a tabela virar rolagem horizontal. */
+@media (max-width: 82rem) {
+  .papas__nasc { display: none; }
+}
+
 @media (max-width: 56rem) {
-  .papas__nasc,
   .papas__local,
   .papas__sec { display: none; }
 
   .papas { font-size: 0.84rem; }
   .papas thead th,
-  .papas td { padding: 0.45rem 0.5rem; }
-  .papas__nome { min-width: 0; }
+  .papas td { padding: 0.5rem 0.55rem; }
+  .papas__n { width: 2.2rem; padding-right: 0; }
+  .papas__retrato { width: 3.4rem; }
   .papas__retrato img { width: 38px; height: 38px; }
+  .papas__nome { min-width: 0; }
+  .papas__data { min-width: 0; font-size: 0.78rem; }
 }

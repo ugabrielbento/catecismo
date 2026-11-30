@@ -22,6 +22,9 @@ botaoTema.addEventListener("click", () => {
 const corpo = document.getElementById("papas-corpo");
 const statusEl = document.getElementById("papas-status");
 
+// "maio de 2025" (papa em exercício) ou "em curso" quando o fim está vazio.
+const EM_CURSO = "em curso";
+
 function celula(texto, classe) {
   const td = document.createElement("td");
   td.textContent = texto || "—";
@@ -68,8 +71,8 @@ function linha(p) {
   tr.append(nome);
 
   tr.append(
-    celula(p.inicio, "papas__data"),
-    celula(p.fim, "papas__data"),
+    celula(p.inicio || "—", "papas__data"),
+    celula(p.fim || EM_CURSO, "papas__data"),
     celula(p.nascimento, "papas__nasc"),
     celula(p.local, "papas__local"),
     celula(p.seculo, "papas__sec")

@@ -26,8 +26,7 @@
     const fim = item.fim && item.fim !== "—" ? item.fim : "";
     if (!inicio && !fim) return "Datas não registradas na lista da Santa Sé";
     if (!inicio) return "até " + fim;
-    if (!fim) return "desde " + inicio;
-    return inicio + " a " + fim;
+    if (!fim) return "desde " + inicio;    return inicio + " a " + fim;
   }
 
   function retrato(item, classe) {
