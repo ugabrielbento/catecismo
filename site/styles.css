@@ -1090,14 +1090,6 @@ details[open] .la { opacity: 1; transform: none; }
 
 .timeline__acao:hover { border-color: var(--dourado-claro); }
 
-.timeline__acao--principal {
-  background: var(--vinho);
-  border-color: var(--vinho);
-  color: #fff;
-}
-
-.timeline__acao--principal:hover { background: var(--vinho-escuro); border-color: var(--vinho-escuro); }
-
 .timeline__fechar {
   display: grid;
   place-items: center;

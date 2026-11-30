@@ -353,25 +353,6 @@ document.querySelectorAll(".chips button").forEach((b) => {
   });
 });
 
-// Chegou de um link com ?q=... (a timeline dos papas usa isto). Roda depois de
-// init(), porque render() desiste se o índice ainda não carregou.
-const inicial = new URLSearchParams(location.search).get("q");
-if (inicial && inicial.trim()) {
-  const termo = inicial.trim();
-  input.value = termo;
-  const buscarInicial = () => render(termo);
-  if (index) buscarInicial();
-  else {
-    const espera = setInterval(() => {
-      if (index) {
-        clearInterval(espera);
-        buscarInicial();
-      }
-    }, 120);
-    setTimeout(() => clearInterval(espera), 20000);
-  }
-}
-
 // Botão de lupa do cabeçalho: leva o foco ao campo.
 document.getElementById("abrir-busca")?.addEventListener("click", () => {
   input.focus();

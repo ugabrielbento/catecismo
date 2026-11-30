@@ -158,8 +158,6 @@
       } else {
         vaticano.hidden = true;
       }
-      painel.querySelector("[data-campo='catecismo']").href =
-        "./?q=" + encodeURIComponent(item.nome || "");
       painel.hidden = false;
     }
 
