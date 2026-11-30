@@ -54,6 +54,94 @@ MESES = {
 ROMANO = re.compile(r"\b(XII|XI|VIII|VII|III|IX|IV|VI|II|V|X|I)\b")
 NUMERO = re.compile(r"(?<!\d)\d{1,4}(?!\d)")
 
+# A lista do Vaticano traz só a cidade (ou o gentílico, ou uma região histórica).
+# Este mapa é a única fonte do país; `pais_do_local` aborta se sobrar algum.
+# Onde o lugar histórico não corresponde a um país atual, o valor é a região
+# (ex.: "África do Norte"), e não um país inventado.
+PAISES = {
+    # gentílicos e regiões da Itália
+    "Romano": "Itália", "romano": "Itália", "Veneziano": "Itália",
+    "Florentino": "Itália", "Bolonha": "Itália", "Bolognese": "Itália",
+    "Siciliano": "Itália", "Milanês": "Itália", "Sardo": "Itália",
+    "Genovês": "Itália", "Lucchese": "Itália", "Tuscia": "Itália",
+    "Campânia": "Itália", "Sannio": "Itália", "Sabina": "Itália",
+    "Molise": "Itália", "Territorio Marsi": "Itália",
+    # cidades italianas
+    "Aquileia": "Itália", "Fondi": "Itália", "Luni": "Itália",
+    "Albano": "Itália", "Frosinone": "Itália", "Todi": "Itália",
+    "Pavia": "Itália", "Gaeta": "Itália", "Città di Castello": "Itália",
+    "Pisa": "Itália", "Placência": "Itália", "Treviso": "Itália",
+    "Sulmona": "Itália", "Genazzano": "Itália", "Sarzana": "Itália",
+    "Montefano": "Itália", "Somma Lombarda": "Itália", "Fano": "Itália",
+    "Pistoia": "Itália", "Como": "Itália", "Spinazzola": "Itália",
+    "Urbino": "Itália", "Poli": "Itália", "Gravina": "Itália",
+    "Sant'Arcangelo di Romagna": "Itália", "Cingoli": "Itália",
+    "Beluno": "Itália", "Senigallia": "Itália", "Carpineto Romano": "Itália",
+    "Sena": "Itália", "Anagni": "Itália", "Benevento": "Itália",
+    "Cesena": "Itália", "Tivoli": "Itália", "Napoli": "Itália",
+    "Nápoles": "Itália", "Blera na Tuscia": "Itália",
+    "Condes de Tuscolo": "Itália", "Bleda ou Galeata": "Itália",
+    "Bosco (Alexandria, Itália)": "Itália", "Segni (Roma)": "Itália",
+    "Gallese (Viterbo)": "Itália", "Galese (Viterbo)": "Itália",
+    "Ardea (Roma)": "Itália", "Tossignano (Ímola)": "Itália",
+    "Fiagnano (Ímola)": "Itália", "Baggio (Milão)": "Itália",
+    "Gavignano (Roma)": "Itália", "Lavagna (Gênova)": "Itália",
+    "Ienne (Roma)": "Itália", "Lisciano (Ascoli Piceno)": "Itália",
+    "Grottammare (Ascoli Piceno)": "Itália",
+    "Corsignano (Sena)": "Itália", "Celle (Savona)": "Itália",
+    "Albisola (Savona)": "Itália", "Canino (Viterbo)": "Itália",
+    "Capriglia (Avellino)": "Itália",
+    "Monticelli di Genga (Fabriano)": "Itália", "Riese (Treviso)": "Itália",
+    "Désio (Milão)": "Itália", "Sotto il Monte (Bergamo)": "Itália",
+    "Concesio (Brescia)": "Itália", "Forno di Canale (Beluno)": "Itália",
+    # resto da Europa
+    "Grego": "Grécia", "Nicópolis (Epiro)": "Grécia",
+    "Sírio": "Síria", "Emesa (Síria)": "Síria",
+    "Dalmácia": "Croácia", "Saxônia": "Alemanha", "Svevo": "Alemanha",
+    "Marktl am Inn (Baviera)": "Alemanha", "Tirol": "Áustria",
+    "Alsaciano": "França", "Francês": "França", "Borgonha": "França",
+    "Aquitânia": "França", "Savoia": "França",
+    "Châtillon-sur-Marne": "França", "Troyes": "França",
+    "Saint-Gilles (França)": "França", "Villandraut (Gironda)": "França",
+    "Cahors": "França", "Saverdun (França)": "França",
+    "Maumont (Limousin)": "França", "Monts (Limousin)": "França",
+    "Grizac (França)": "França",
+    "Rosiers d'Egletons (Limousin)": "França",
+    "Utrecht": "Países Baixos", "Lisboa": "Portugal",
+    "Abbot's Lagnley (Hertfordshire)": "Reino Unido",
+    "Wadowice (Cracóvia)": "Polônia",
+    "Torre del Canals, Játiva (Valência)": "Espanha",
+    "Játiva (Valência)": "Espanha",
+    # fora da Europa
+    "Betsaida na Galilea": "Israel", "Jerusalém": "Israel",
+    "Buenos Aires (Argentina)": "Argentina", "Chicago": "Estados Unidos",
+    # sem país determinável
+    "Africano": "África do Norte",
+    "pátria desconhecida": "",
+}
+
+
+def pais_do_local(local: str) -> str:
+    if not local:
+        return ""
+    if local not in PAISES:
+        raise KeyError(f"naturalidade sem país no mapa: {local!r}")
+    return PAISES[local]
+
+
+def cidade_do_local(local: str, pais: str) -> str:
+    """Tira o país do fim quando ele já vem entre parênteses no texto do Vaticano.
+
+    'Buenos Aires (Argentina)' -> 'Buenos Aires'; 'Wadowice (Cracóvia)' fica
+    inteiro, porque o parêntese é a região, não o país.
+    """
+    if not local or not pais:
+        return local
+    achado = re.search(r"\(([^()]*)\)\s*$", local)
+    if achado and pais.lower() in achado.group(1).lower():
+        return local[: achado.start()].strip()
+    return local
+
 
 def periodo(raw: str) -> str:
     """Texto de data do Vaticano ('22.IX, 1,8.X.1503') -> 'setembro–outubro de 1503'.
@@ -164,6 +252,8 @@ def main() -> int:
                 "fim_original": fim,
                 "nascimento": nascimento,
                 "local": local,
+                "pais": pais_do_local(local),
+                "cidade": cidade_do_local(local, pais_do_local(local)),
                 "seculo": seculo,
                 "img": f"assets/papas/{arquivo}" if arquivo else "",
                 "url": "https://www.vatican.va" + caminho,
@@ -179,6 +269,11 @@ def main() -> int:
         print("sem retrato no mapa (rode baixar_papas.sh):", file=sys.stderr)
         for p in sem_retrato:
             print(f"  {p['n']} {p['nome']}", file=sys.stderr)
+        return 1
+    # Nenhuma naturalidade pode ficar sem país: o mapa é fechado, não heurístico.
+    sem_pais = [p["n"] for p in papas if "pais" not in p]
+    if sem_pais:
+        print(f"naturalidade sem país em {sem_pais}: ajuste PAISES", file=sys.stderr)
         return 1
     # Nenhuma data pode voltar com numeral romano: o site mostra isso ao leitor.
     sobrou = [p["n"] for p in papas if ROMANO.search(p["inicio"] + " " + p["fim"])]

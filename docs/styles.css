@@ -835,7 +835,8 @@ details[open] .la { opacity: 1; transform: none; }
   .hero__titulo { font-size: 2.5rem; letter-spacing: 0.1em; text-indent: 0.1em; }
   .hero__sub { letter-spacing: 0.28em; text-indent: 0.28em; font-size: 0.66rem; }
   .busca { padding-left: 1.1rem; }
-  .busca input { padding: 0.85rem 0; font-size: 0.95rem; }
+  /* 16px é o mínimo: abaixo disso o iOS dá zoom ao focar o campo. */
+  .busca input { padding: 0.85rem 0; font-size: 1rem; }
   .busca button { width: 2.8rem; height: 2.8rem; }
   .chips { gap: 0.5rem; }
   .chips button { padding: 0.55rem 0.9rem; font-size: 0.66rem; }
@@ -843,6 +844,20 @@ details[open] .la { opacity: 1; transform: none; }
   article .ref { grid-template-columns: 3.4rem 1fr; }
   details, .links { margin-left: 3.4rem; }
   .aviso-secao .aviso { border-radius: var(--raio); }
+}
+
+/* iPhone SE (1ª geração, 320px) e afins: com o botão do menu o header passa
+   de 369px. Aperta só o necessário para caber sem rolagem horizontal. */
+@media (max-width: 22.5rem) {
+  .topo__inner { padding: 0.8rem 0.9rem; gap: 0.4rem; }
+  .marca { gap: 0.5rem; }
+  .marca__brasao { width: 36px; height: 36px; }
+  .marca__nome { font-size: 1rem; letter-spacing: 0.09em; }
+  .marca__sub { font-size: 0.46rem; letter-spacing: 0.12em; }
+  .acoes { gap: 0.3rem; margin-left: 0.25rem; }
+  .acao { width: 2.25rem; height: 2.25rem; }
+  /* A pílula do rodapé + os dois links não cabem em 320px numa linha só. */
+  .rodape__links { flex-wrap: wrap; }
 }
 
 .sr-only {
@@ -1340,6 +1355,12 @@ details[open] .la { opacity: 1; transform: none; }
 .papas__sec { text-align: center; }
 .papas__nasc { font-size: 0.84rem; }
 .papas__local { font-size: 0.84rem; color: var(--cinza); }
+.papas__local span { display: block; }
+.papas__pais {
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--azul) 72%, var(--cinza));
+}
 
 /* Abaixo de 82rem (1312px) as 8 colunas não cabem com a data por extenso: o
    nome de nascimento sai antes de a tabela virar rolagem horizontal. */

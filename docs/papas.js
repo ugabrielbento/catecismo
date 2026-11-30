@@ -32,6 +32,23 @@ function celula(texto, classe) {
   return td;
 }
 
+// Naturalidade em duas linhas: cidade (do Vaticano) e país (derivado no pipeline).
+function celulaLocal(p) {
+  const td = document.createElement("td");
+  td.className = "papas__local";
+
+  const cidade = document.createElement("span");
+  cidade.textContent = p.cidade || "—";
+  td.append(cidade);
+
+  const pais = document.createElement("span");
+  pais.className = "papas__pais";
+  pais.textContent = p.pais || "—";
+  td.append(pais);
+
+  return td;
+}
+
 const SETA =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
   '<path d="M8 16L16 8M9.5 8H16v6.5"/></svg>';
@@ -74,7 +91,7 @@ function linha(p) {
     celula(p.inicio || "—", "papas__data"),
     celula(p.fim || EM_CURSO, "papas__data"),
     celula(p.nascimento, "papas__nasc"),
-    celula(p.local, "papas__local"),
+    celulaLocal(p),
     celula(p.seculo, "papas__sec")
   );
   return tr;

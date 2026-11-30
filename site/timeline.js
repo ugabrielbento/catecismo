@@ -133,7 +133,8 @@
       painel.querySelector("[data-campo='nome']").textContent = item.nome;
       painel.querySelector("[data-campo='periodo']").textContent = "Pontificado " + periodo(item) + ".";
       painel.querySelector("[data-campo='nascimento']").textContent = limpo(item.nascimento);
-      painel.querySelector("[data-campo='local']").textContent = limpo(item.local);
+      painel.querySelector("[data-campo='local']").textContent =
+        item.pais ? limpo(item.cidade) + " · " + item.pais : limpo(item.cidade);
       painel.querySelector("[data-campo='seculo-valor']").textContent =
         item.seculo ? romano(item.seculo) : "—";
 
