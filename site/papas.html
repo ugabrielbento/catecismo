@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papas — Catecismo da Igreja Católica</title>
+<meta name="description" content="Os 267 papas, de Leão XIV a São Pedro, com retrato, datas de pontificado, nome de nascimento e naturalidade - segundo a lista da Santa Sé.">
+<meta name="theme-color" content="#F8F5EF">
+<link rel="icon" href="assets/brasao-medalhao.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=27">
+</head>
+<body>
+<header class="topo">
+  <div class="topo__inner">
+    <a class="marca" href="./" aria-label="Catecismo da Igreja Católica — início">
+      <img class="marca__brasao" src="assets/brasao-bento.webp" width="46" height="46" alt="" decoding="async">
+      <span class="marca__texto">
+        <span class="marca__nome">Catecismo</span>
+        <span class="marca__sub">da Igreja Católica</span>
+      </span>
+    </a>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="./" class="menu__link">Início</a>
+      <a href="papas.html" class="menu__link is-active" aria-current="page">Papas</a>
+    </nav>
+
+    <div class="acoes">
+      <button id="tema" type="button" class="acao" aria-label="Alternar modo escuro" aria-pressed="false">
+        <svg class="acao__sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></svg>
+        <svg class="acao__lua" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="papas-topo">
+    <h1 class="papas-titulo">Papas</h1>
+
+    <div class="ornamento" aria-hidden="true">
+      <span class="ornamento__linha"></span>
+      <svg viewBox="0 0 24 34" width="15" height="22" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v28M5.5 12h13"/></svg>
+      <span class="ornamento__linha"></span>
+    </div>
+
+    <p class="papas-intro">
+      A lista dos sucessores de Pedro, com retrato, pontificado, nome de nascimento e
+      naturalidade, na ordem e com os dados publicados pela Santa Sé em
+      <a href="https://www.vatican.va/content/vatican/pt/holy-father.html" target="_blank" rel="noopener">vatican.va</a>.
+    </p>
+  </section>
+
+  <p id="papas-status" class="status" role="status" aria-live="polite"></p>
+
+  <section class="timeline-secao" aria-labelledby="timeline-titulo">
+    <h2 id="timeline-titulo" class="sr-only">Linha do tempo dos papas</h2>
+
+    <div class="timeline" data-timeline data-src="data/papas.json" data-ordem="desc">
+      <div class="timeline__faixa">
+        <button type="button" class="timeline__seta" data-seta="anterior" aria-label="Papas mais recentes">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+        </button>
+
+        <ol class="timeline__trilha" aria-label="Papas em ordem cronológica"></ol>
+
+        <button type="button" class="timeline__seta" data-seta="proximo" aria-label="Papas mais antigos">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+        </button>
+      </div>
+
+      <p class="timeline__dica" data-timeline-erro hidden>Não foi possível carregar a linha do tempo.</p>
+      <p class="timeline__dica">Arraste para o lado ou use as setas · <span id="timeline-total"></span> papas, de Leão XIV a São Pedro</p>
+
+      <div class="timeline__detalhe" data-timeline-detalhe hidden>
+        <div class="timeline__detalhe-retrato" data-campo="retrato"></div>
+
+        <div class="timeline__detalhe-texto">
+          <p class="timeline__kicker" data-campo="seculo"></p>
+          <h3 class="timeline__detalhe-nome" data-campo="nome"></h3>
+
+          <div class="ornamento timeline__detalhe-ornamento" aria-hidden="true">
+            <span class="ornamento__linha"></span>
+            <svg viewBox="0 0 24 34" width="13" height="19" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v28M5.5 12h13"/></svg>
+            <span class="ornamento__linha"></span>
+          </div>
+
+          <p class="timeline__periodo" data-campo="periodo"></p>
+
+          <dl class="timeline__fichas">
+            <div>
+              <dt>Nome de nascimento</dt>
+              <dd data-campo="nascimento"></dd>
+            </div>
+            <div>
+              <dt>Naturalidade</dt>
+              <dd data-campo="local"></dd>
+            </div>
+            <div>
+              <dt>Século</dt>
+              <dd data-campo="seculo-valor"></dd>
+            </div>
+          </dl>
+
+          <div class="timeline__acoes">
+            <a class="timeline__acao" data-campo="vaticano" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              <span>Ver no site do Vaticano</span>
+            </a>
+            <a class="timeline__acao timeline__acao--principal" data-campo="catecismo" href="./">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+              <span>Buscar no Catecismo</span>
+            </a>
+            <button type="button" class="timeline__fechar" data-fechar aria-label="Fechar detalhes">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="papas-lista-titulo">Lista completa</h2>
+
+  <section class="papas-quadro" aria-label="Lista dos papas">
+    <div class="papas-rolagem">
+      <table class="papas">
+        <caption class="sr-only">Papas, de Leão XIV a São Pedro, com datas de pontificado</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="papas__n">Nº</th>
+            <th scope="col"><span class="sr-only">Retrato</span></th>
+            <th scope="col">Nome papal</th>
+            <th scope="col">Início do pontificado</th>
+            <th scope="col">Fim do pontificado</th>
+            <th scope="col" class="papas__nasc">Nome de nascimento</th>
+            <th scope="col" class="papas__local">Naturalidade</th>
+            <th scope="col" class="papas__sec">Século</th>
+          </tr>
+        </thead>
+        <tbody id="papas-corpo"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="status">A lista precisa de JavaScript. Ela também está no <a href="https://www.vatican.va/content/vatican/pt/holy-father.html">site do Vaticano</a>.</p>
+  </noscript>
+</main>
+
+<section class="aviso-secao">
+  <p class="aviso">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.6"/></svg>
+    <span><strong>Dados de estudo.</strong> Nomes e datas vêm da lista publicada pela Santa Sé; os retratos são do mesmo site, © Governatorato do Estado da Cidade do Vaticano. Site de estudo, sem vínculo oficial.</span>
+  </p>
+</section>
+
+<footer class="rodape">
+  <div class="rodape__inner">
+    <div class="rodape__texto">
+      <p>Fonte: <a href="https://www.vatican.va/content/vatican/pt/holy-father.html" target="_blank" rel="noopener">Os Papas</a>, vatican.va.</p>
+      <p>Imagens: © Governatorato do Estado da Cidade do Vaticano.</p>
+    </div>
+
+    <nav class="rodape__links" aria-label="Rodapé">
+      <a href="./" class="rodape__explicacao">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6.5C10.4 5.2 8.2 4.5 4.5 4.5v13c3.7 0 5.9.7 7.5 2 1.6-1.3 3.8-2 7.5-2v-13c-3.7 0-5.9.7-7.5 2z"/><path d="M12 6.5v13"/></svg>
+        <span>Buscar no Catecismo</span>
+      </a>
+    </nav>
+  </div>
+</footer>
+
+<script src="papas.js?v=3"></script>
+<script src="timeline.js?v=2"></script>
+</body>
+</html>

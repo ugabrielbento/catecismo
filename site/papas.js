@@ -1,0 +1,99 @@
+/* Lista dos papas: monta a tabela a partir de data/papas.json
+   (gerado por pipeline/papas.py). Nada de dado do Vaticano entra como HTML. */
+
+const raiz = document.documentElement;
+const botaoTema = document.getElementById("tema");
+
+function aplicarTema(escuro) {
+  raiz.dataset.tema = escuro ? "escuro" : "claro";
+  botaoTema.setAttribute("aria-pressed", String(escuro));
+  botaoTema.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
+}
+
+const guardado = localStorage.getItem("catecismo-tema");
+aplicarTema(guardado ? guardado === "escuro" : matchMedia("(prefers-color-scheme: dark)").matches);
+
+botaoTema.addEventListener("click", () => {
+  const escuro = raiz.dataset.tema !== "escuro";
+  aplicarTema(escuro);
+  localStorage.setItem("catecismo-tema", escuro ? "escuro" : "claro");
+});
+
+const corpo = document.getElementById("papas-corpo");
+const statusEl = document.getElementById("papas-status");
+
+function celula(texto, classe) {
+  const td = document.createElement("td");
+  td.textContent = texto || "—";
+  if (classe) td.className = classe;
+  return td;
+}
+
+const SETA =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+  '<path d="M8 16L16 8M9.5 8H16v6.5"/></svg>';
+
+function linha(p) {
+  const tr = document.createElement("tr");
+  tr.append(celula(String(p.n), "papas__n"));
+
+  const retrato = document.createElement("td");
+  retrato.className = "papas__retrato";
+  const img = document.createElement("img");
+  // Miniatura de 128 px (pipeline/thumbs.py): os originais somam 35 MB.
+  img.src = p.img.replace(/^(.*\/)([^/]+)\.\w+$/i, "$1thumbs/$2.webp");
+  img.alt = "Retrato de " + p.nome;
+  img.width = 44;
+  img.height = 44;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.addEventListener("error", () => {
+    if (!img.dataset.original) {
+      img.dataset.original = "1";
+      img.src = p.img;
+    }
+  });
+  retrato.append(img);
+  tr.append(retrato);
+
+  const nome = document.createElement("td");
+  nome.className = "papas__nome";
+  const link = document.createElement("a");
+  link.href = p.url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = p.nome;
+  link.insertAdjacentHTML("beforeend", SETA);
+  nome.append(link);
+  tr.append(nome);
+
+  tr.append(
+    celula(p.inicio, "papas__data"),
+    celula(p.fim, "papas__data"),
+    celula(p.nascimento, "papas__nasc"),
+    celula(p.local, "papas__local"),
+    celula(p.seculo, "papas__sec")
+  );
+  return tr;
+}
+
+fetch("data/papas.json")
+  .then((r) => {
+    if (!r.ok) throw new Error("papas.json: HTTP " + r.status);
+    return r.json();
+  })
+  .then((dados) => {
+    // Mais recente primeiro, igual à timeline.
+    const papas = dados.slice().reverse();
+    const pedaco = document.createDocumentFragment();
+    for (const p of papas) pedaco.append(linha(p));
+    corpo.append(pedaco);
+    statusEl.textContent =
+      papas.length + " papas, de " + papas[0].nome + " a " + papas[papas.length - 1].nome + ".";
+    const total = document.getElementById("timeline-total");
+    if (total) total.textContent = String(papas.length);
+  })
+  .catch((erro) => {
+    statusEl.textContent = "Não foi possível carregar a lista de papas.";
+    console.error(erro);
+  });

@@ -46,6 +46,20 @@ uv run python pipeline/check_temas.py   # falha se algum parágrafo citado não 
 O reconhecimento ignora maiúsculas e acentos, trata singular/plural, aceita erros de digitação
 (1 letra até 9 caracteres, 2 acima disso) e expressões de várias palavras.
 
+### Papas
+
+`site/papas.html` lista os 267 papas num JSON gerado pela lista do Vaticano. Os
+retratos ficam em `site/assets/papas/` e o mapa `página -> arquivo`
+(`site/assets/papas/_mapa.tsv`) é gravado pelo baixador:
+
+```powershell
+bash pipeline/baixar_papas.sh site/assets/papas   # retratos + _mapa.tsv (pula os que já existem)
+uv run --with requests python pipeline/papas.py   # -> site/data/papas.json
+```
+
+O baixador cobre os dois formatos de página do Vaticano (`/content/dam/...` e,
+para os papas recentes, `/etc/designs/.../images/`).
+
 ## Site
 
 ```powershell
