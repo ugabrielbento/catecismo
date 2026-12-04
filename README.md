@@ -1,7 +1,17 @@
-# Catecismo — tire suas dúvidas
+# Catecismo - tire suas dúvidas
 
-Site estático de busca nos parágrafos do *Catecismo da Igreja Católica* (edição típica latina,
-[vatican.va](https://www.vatican.va/archive/catechism_lt/index_lt.htm)), com tradução de estudo em PT-BR.
+Busca nos 2.865 parágrafos do *Catecismo da Igreja Católica* (edição típica latina,
+[vatican.va](https://www.vatican.va/archive/catechism_lt/index_lt.htm)), com tradução de estudo
+em PT-BR - e a lista dos 267 papas.
+
+Site estático: HTML, CSS e JavaScript puros, sem build, sem banco de dados, sem servidor. O
+conteúdo e os dados são arquivos JSON em `site/data/`, gerados pelo pipeline. Publicação pelo
+GitHub Pages a partir da pasta `docs/`.
+
+- **No ar:** [https://ugabrielbento.github.io/catecismo/](https://ugabrielbento.github.io/catecismo/)
+- **Repositório:** [https://github.com/ugabrielbento/catecismo](https://github.com/ugabrielbento/catecismo)
+- **Protótipo aprovado:** `design/catecismo.pen` - home, resultado, papas e card social
+- **Público:** católicos que querem tirar dúvidas sobre a fé e consultar a lista dos papas
 
 ## Pipeline (Python via uv)
 
@@ -37,7 +47,7 @@ parágrafos oficiais. Para adicionar um tema:
 { "tema": "Nome do tema", "palavras": ["palavra", "gíria", "expressão popular"], "paragrafos": [1234, 1235] }
 ```
 
-Nada mais precisa mudar — o site lê o arquivo no carregamento. Depois de editar, valide:
+Nada mais precisa mudar - o site lê o arquivo no carregamento. Depois de editar, valide:
 
 ```powershell
 uv run python pipeline/check_temas.py   # falha se algum parágrafo citado não existir
@@ -68,11 +78,19 @@ uv run python -m http.server 8000 --directory site
 
 Abra http://localhost:8000. Busca local no navegador (MiniSearch via CDN), sem backend.
 
-Deploy: Cloudflare Pages (ou GitHub Pages) apontando para a pasta `site/`, sem build.
+Deploy: GitHub Pages a partir da pasta `docs/`, sem build. **Edite `site/` e replique** -
+o Pages serve `docs/`, não `site/`:
+
+```powershell
+Copy-Item site\* docs\ -Recurse -Force
+```
+
+Ao mudar CSS ou JS, suba o `?v=` correspondente nos HTMLs (ver `AGENTS.md`), senão quem já
+visitou continua na versão antiga.
 
 ## Avisos
 
-- O texto latino é © Libreria Editrice Vaticana — citado com link para a fonte, sem fins comerciais.
+- O texto latino é © Libreria Editrice Vaticana - citado com link para a fonte, sem fins comerciais.
 - A tradução PT-BR é automática e **não oficial**; o texto normativo é o latino, exibido em cada resultado.
 
 ## Limitações conhecidas
@@ -80,7 +98,8 @@ Deploy: Cloudflare Pages (ou GitHub Pages) apontando para a pasta `site/`, sem b
 - A busca dos "outros parágrafos" é por palavras (BM25), não semântica: uma pergunta como
   "não tem nada a ver" ainda devolve parágrafos casados por palavra solta. O tema reconhecido
   aparece primeiro e correto; resolver o resto exige embeddings (fase 2).
-- Só existem 21 temas com sinônimos. Palavras fora deles caem na busca por texto puro.
+- Só existem 22 temas com sinônimos. Palavras fora deles caem na busca por texto puro.
+  A faixa de chips da home mostra 6 deles; os outros 16 só pela busca livre.
 - O reconhecimento de erro de digitação é por distância de edição, não por som (fonético).
 - Os links da Bíblia abrem o **capítulo** (o site da Ave Maria não tem âncora por versículo);
   o versículo exato aparece escrito no link.
