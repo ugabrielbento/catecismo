@@ -1557,3 +1557,45 @@ details[open] .la { opacity: 1; transform: none; }
 @media (max-width: 56rem) {
   .valores { grid-template-columns: 1fr; gap: 12px; }
 }
+
+/* ===== Hero fiel ao protótipo: três colunas com imagens reais ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 29% 35% 36%;
+  align-items: center;
+  gap: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.hero__estatua,
+.hero__basilica {
+  display: block;
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+}
+.hero__estatua { object-position: center bottom; }
+.hero__basilica { object-position: center bottom; }
+:root[data-tema="escuro"] .hero__basilica { content: url("assets/fv/basilica-noite.webp"); }
+.hero__centro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.hero__emblema { width: 150px; height: 150px; margin: 0 0 0.9rem; }
+.hero__titulo { font-size: clamp(2.1rem, 4.3vw, 3.9rem); line-height: 1.02; }
+.hero__sub { margin-top: 0.9rem; }
+
+@media (max-width: 56rem) {
+  .hero { grid-template-columns: 1fr; }
+  .hero__estatua { display: none; }
+  .hero__basilica { order: -1; height: 210px; }
+  .hero__centro { padding: 1.5rem 1.25rem 0.5rem; }
+  .hero__emblema { width: 100px; height: 100px; }
+}
