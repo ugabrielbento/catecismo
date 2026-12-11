@@ -1718,3 +1718,31 @@ main, .topo, .aviso-secao, .rodape { max-width: 100%; }
   .acoes { gap: 0.25rem; margin-left: 0.25rem; }
   .acao { width: 2.15rem; height: 2.15rem; }
 }
+
+/* ===== Crossfade dia/noite da basílica (sem content:url) ===== */
+.hero__basilica { position: relative; overflow: hidden; }
+.hero__basilica img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: opacity 600ms ease;
+}
+.hero__basilica-noite { opacity: 0; }
+:root[data-tema="escuro"] .hero__basilica-noite { opacity: 1; }
+:root[data-tema="escuro"] .hero__basilica-dia { opacity: 0; }
+:root[data-tema="escuro"] .hero__basilica { animation: none; }
+.hero__basilica-dia { animation: kenburns 38s ease-in-out infinite alternate; }
+
+/* ===== Entrada escalonada ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .fv-reveal { opacity: 0; transform: translateY(10px); }
+  .fv-reveal.fv-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--fv-i, 0) * 55ms);
+  }
+}
