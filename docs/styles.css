@@ -1858,3 +1858,23 @@ main, .topo, .aviso-secao, .rodape { max-width: 100%; }
   .aviso-secao .aviso { font-size: 10px; line-height: 1.5; }
   .rodape__texto { font-size: 9px; line-height: 1.6; }
 }
+
+/* ===== Rodapé no mobile: a pílula nao pode empurrar a linha ===== */
+@media (max-width: 56rem) {
+  .rodape__inner { flex-direction: column; gap: 14px; }
+  .rodape__links {
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .rodape__explicacao {
+    padding: 0.5rem 0.85rem !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .rodape__links a:not(.rodape__explicacao) { width: 2.1rem; height: 2.1rem; }
+  .rodape__texto { max-width: 100%; }
+}
