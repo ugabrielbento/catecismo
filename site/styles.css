@@ -4,30 +4,82 @@
    ========================================================= */
 
 :root {
-  /* Paleta clara */
-  --marfim: #f8f5ef;
-  --branco: #fffcf8;
-  --dourado: #b58a50;
-  --dourado-claro: #d8bd91;
-  --dourado-suave: #ede2cd;
-  --vinho: #7d1e2d;
-  --vinho-escuro: #641722;
-  --azul: #253343;
-  --tinta: #14181d;
-  --cinza: #6c6c70;
-  --linha: #e6ddcd;
-  --linha-forte: #d6c9b4;
-  --creme: #f6efe3;
-  --texto-medio: #3b4757;
+  /* FIDES ET VERITAS — tokens semânticos (tema diurno) */
+  --fundo: #EDE5D7;
+  --fundo-2: #F6F0E6;
+  --cartao: #F9F5ED;
+  --topo: #10283D;
+  --navy: #10283D;
+  --navy-2: #1D4059;
+  --ouro: #B58A42;
+  --ouro-claro: #D4BC8F;
+  --ouro-suave: #EFE4CE;
+  --txt: #202A33;
+  --txt-2: #5D5952;
+  --borda: #D4C6AD;
+  --borda-forte: #C3B192;
+  --vinho: #702D3B;
+  --sobre: #F6F0E6;
 
-  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  /* aliases: mantêm as regras antigas funcionando */
+  --marfim: var(--fundo);
+  --branco: var(--fundo-2);
+  --creme: var(--cartao);
+  --dourado: var(--ouro);
+  --dourado-claro: var(--ouro-claro);
+  --dourado-suave: var(--ouro-suave);
+  --azul: var(--txt);
+  --tinta: var(--txt);
+  --cinza: var(--txt-2);
+  --linha: var(--borda);
+  --linha-forte: var(--borda-forte);
+  --vinho-escuro: #5A2230;
+  --texto-medio: var(--txt-2);
+
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --titulo: Cinzel, "Trajan Pro", Georgia, serif;
   --texto: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --largura: 74rem;
   --raio: 14px;
   --raio-pill: 999px;
-  --sombra: 0 1px 2px rgba(37, 51, 67, 0.04), 0 10px 30px -18px rgba(37, 51, 67, 0.16);
-  --sombra-alta: 0 2px 4px rgba(37, 51, 67, 0.05), 0 18px 44px -22px rgba(37, 51, 67, 0.22);
+  --sombra: 0 1px 2px rgba(16, 40, 61, 0.05), 0 10px 30px -18px rgba(16, 40, 61, 0.18);
+  --sombra-alta: 0 2px 5px rgba(16, 40, 61, 0.06), 0 18px 44px -22px rgba(16, 40, 61, 0.24);
+}
+
+/* Tema noturno: azul profundo, dourado quente, nada de preto absoluto */
+:root[data-tema="escuro"] {
+  --fundo: #0B1521;
+  --fundo-2: #101E2C;
+  --cartao: #192C40;
+  --topo: #0B1521;
+  --navy: #1D4059;
+  --navy-2: #24496A;
+  --ouro: #D4B16A;
+  --ouro-claro: #8F7440;
+  --ouro-suave: #22344A;
+  --txt: #EDE5D7;
+  --txt-2: #B0BAC4;
+  --borda: #304356;
+  --borda-forte: #3B4F63;
+  --vinho: #A75D6B;
+  --sobre: #EDE5D7;
+
+  --marfim: var(--fundo);
+  --branco: var(--fundo-2);
+  --creme: var(--cartao);
+  --dourado: var(--ouro);
+  --dourado-claro: var(--ouro-claro);
+  --dourado-suave: var(--ouro-suave);
+  --azul: var(--txt);
+  --tinta: var(--txt);
+  --cinza: var(--txt-2);
+  --linha: var(--borda);
+  --linha-forte: var(--borda-forte);
+  --vinho-escuro: #C07280;
+  --texto-medio: var(--txt-2);
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.32), 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+  --sombra-alta: 0 2px 5px rgba(0, 0, 0, 0.4), 0 18px 44px -22px rgba(0, 0, 0, 0.75);
 }
 
 /* Modo escuro: carvão azulado, dourado discreto, vinho adaptado */
@@ -1381,3 +1433,78 @@ details[open] .la { opacity: 1; transform: none; }
   .papas__nome { min-width: 0; }
   .papas__data { min-width: 0; font-size: 0.78rem; }
 }
+
+/* ===== FIDES ET VERITAS — identidade ===== */
+.topo { background: var(--topo); border-bottom: 1px solid color-mix(in srgb, var(--ouro) 30%, transparent); }
+.topo__inner { padding: 0.75rem 2rem; }
+.marca__brasao { width: 46px; height: 46px; border-radius: 0; }
+.marca__nome { font-family: var(--titulo); font-weight: 600; font-size: 1.32rem; letter-spacing: 0.14em; color: var(--sobre); }
+.marca__sub { font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: none; color: var(--ouro); }
+.menu__link { color: color-mix(in srgb, var(--sobre) 78%, transparent); font-family: var(--display); font-size: 0.95rem; }
+.menu__link:hover, .menu__link.is-active { color: var(--sobre); }
+.menu__link.is-active::after, .menu__link:hover::after { background: var(--ouro); }
+.acao { color: var(--sobre); }
+.acao:hover { background: color-mix(in srgb, var(--ouro) 18%, transparent); border-color: var(--ouro); }
+.acao--dourada { color: var(--topo); }
+.topo.is-aberto .menu-botao { color: var(--ouro); background: color-mix(in srgb, var(--ouro) 16%, transparent); border-color: var(--ouro); }
+
+.hero {
+  position: relative;
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 3.5rem 0 2rem;
+  text-align: center;
+}
+.hero__foto { position: absolute; top: 0; bottom: 0; background-repeat: no-repeat; background-size: cover; pointer-events: none; }
+.hero__foto--estatua {
+  left: 0; width: 30%;
+  background-image: url("assets/fv/estatua.webp");
+  background-position: left bottom;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+}
+.hero__foto--basilica {
+  right: 0; width: 34%;
+  background-image: url("assets/fv/basilica-dia.webp");
+  background-position: center bottom;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+}
+:root[data-tema="escuro"] .hero__foto--basilica { background-image: url("assets/fv/basilica-noite.webp"); }
+:root[data-tema="escuro"] .hero__foto--estatua { filter: brightness(0.75) saturate(0.8); }
+
+.hero__centro { position: relative; z-index: 1; max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+.hero__emblema { display: block; width: 132px; height: 132px; margin: 0 auto 1.1rem; }
+.hero__titulo { font: 600 clamp(2.2rem, 4.6vw, 3.5rem)/1.05 var(--titulo); letter-spacing: 0.09em; color: var(--txt); margin: 0; }
+.hero__sub {
+  margin: 1rem 0 0;
+  font: 500 clamp(0.7rem, 1.3vw, 0.82rem)/1.4 var(--titulo);
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--txt);
+}
+.hero__intro {
+  margin: 1.15rem auto 0; max-width: 32rem;
+  font: 400 1.05rem/1.7 var(--display); font-style: italic; color: var(--txt-2);
+}
+
+@media (max-width: 56rem) {
+  .hero { padding-top: 0; }
+  .hero__foto { position: relative; width: 100%; height: 210px; inset: auto; display: block; }
+  .hero__foto--estatua { display: none; }
+  .hero__foto--basilica {
+    background-position: center 40%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+  .hero__centro { margin-top: -3.5rem; padding-bottom: 0.5rem; }
+  .hero__emblema { width: 96px; height: 96px; }
+  .hero__intro { font-size: 0.98rem; }
+}
+
+@media (max-width: 22.5rem) {
+  .hero__emblema { width: 80px; height: 80px; }
+  .hero__titulo { font-size: 1.9rem; }
+}
+
+.hero__bandeira { position: absolute; left: 3%; top: 1.5rem; width: clamp(72px, 9vw, 130px); height: auto; opacity: 0.95; pointer-events: none; }
+@media (max-width: 56rem) { .hero__bandeira { display: none; } }
