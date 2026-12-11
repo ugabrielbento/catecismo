@@ -1599,3 +1599,29 @@ details[open] .la { opacity: 1; transform: none; }
   .hero__centro { padding: 1.5rem 1.25rem 0.5rem; }
   .hero__emblema { width: 100px; height: 100px; }
 }
+
+/* ===== Mobile fiel a prancheta: foto da basilica + faixa azul da marca ===== */
+@media (max-width: 56rem) {
+  .hero { display: block; }
+  .hero__basilica { display: block; width: 100%; height: 250px; object-fit: cover; object-position: center 45%; }
+  .hero__centro {
+    background: var(--topo);
+    padding: 1.1rem 1rem 1.2rem;
+    margin: 0;
+  }
+  .hero__emblema { width: 76px; height: 76px; margin-bottom: 0.6rem; }
+  .hero__titulo { color: var(--sobre); font-size: 1.62rem; letter-spacing: 0.12em; line-height: 1.15; }
+  .hero__sub {
+    color: var(--ouro);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    margin-top: 0.55rem;
+  }
+  .hero__intro {
+    color: color-mix(in srgb, var(--sobre) 78%, transparent);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-top: 0.8rem;
+    max-width: 22rem;
+  }
+}
