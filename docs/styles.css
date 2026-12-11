@@ -1746,3 +1746,29 @@ main, .topo, .aviso-secao, .rodape { max-width: 100%; }
     transition-delay: calc(var(--fv-i, 0) * 55ms);
   }
 }
+
+/* ===== Mobile: hero sangrando de ponta a ponta ===== */
+@media (max-width: 56rem) {
+  /* main tem padding de 1.25rem; o hero cancela exatamente esse valor,
+     sem 100vw (que estoura com barra de rolagem). */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    width: calc(100% + 2.5rem);
+  }
+  .hero__basilica { order: -1; width: 100%; }
+  .hero__centro { width: 100%; }
+  .hero__intro { max-width: 26rem; }
+}
+
+@media (max-width: 36rem) {
+  .hero {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    width: calc(100% + 2rem);
+  }
+  main { padding-left: 1rem; padding-right: 1rem; }
+  .aviso-secao, .rodape { padding-left: 1rem; padding-right: 1rem; }
+}
