@@ -1772,3 +1772,48 @@ main, .topo, .aviso-secao, .rodape { max-width: 100%; }
   main { padding-left: 1rem; padding-right: 1rem; }
   .aviso-secao, .rodape { padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* ===== Mobile: layout full-width de verdade =====
+   main deixa de recuar o conteúdo; cada seção cuida do próprio respiro
+   interno (16px), para os fundos irem de borda a borda. */
+@media (max-width: 56rem) {
+  main {
+    max-width: 100%;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .busca-secao,
+  .chips,
+  .valores,
+  .resultados,
+  .status {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .hero {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
+  .aviso-secao,
+  .rodape {
+    max-width: 100%;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .valores { gap: 12px; }
+  .valor { padding: 14px 16px; }
+}
+
+@media (max-width: 36rem) {
+  main { padding-left: 0; padding-right: 0; }
+  .busca-secao, .chips, .valores, .resultados, .status,
+  .aviso-secao, .rodape { padding-left: 14px; padding-right: 14px; }
+  .hero { margin-left: 0; margin-right: 0; width: 100%; }
+}
