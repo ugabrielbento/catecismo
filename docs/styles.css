@@ -1519,3 +1519,41 @@ details[open] .la { opacity: 1; transform: none; }
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 @media (max-width: 36rem) { .marca__bandeira { width: 26px; height: 26px; } }
+
+/* ===== Fidelidade ao protótipo: titulo em duas linhas e cards azuis ===== */
+.hero__titulo { text-transform: uppercase; letter-spacing: 0.04em; }
+
+.valores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.valor {
+  background: var(--topo);
+  border: 1px solid var(--ouro);
+  border-radius: 12px;
+  padding: 18px;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "icone titulo" "icone texto";
+  gap: 4px 14px;
+  align-items: start;
+}
+.valor + .valor::before { content: none; }
+.valor__icone {
+  width: 42px;
+  height: 42px;
+  background: none;
+  border: 1px solid var(--ouro);
+  color: var(--ouro);
+}
+.valor:hover .valor__icone { background: none; transform: none; }
+.valor h2 { color: var(--sobre); font-size: 1.05rem; }
+.valor p { color: #C7D0D9; font-size: 0.78rem; }
+@media (max-width: 56rem) {
+  .valores { grid-template-columns: 1fr; gap: 12px; }
+}
